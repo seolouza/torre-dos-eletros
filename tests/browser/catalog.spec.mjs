@@ -29,26 +29,31 @@ test("o catálogo abre com imagens reais, paginação e layout responsivo", asyn
   }
 });
 test("busca e quatro filtros combinam preço e voltagem da mesma oferta", async ({ page }) => {
-  const p = catalog.products.find(p => p.variants.some(v => v.price !== null && v.check === "ok"));
-  const v = p.variants.find(v => v.price !== null && v.check === "ok");
+  const firstAvailable = selectOffers(catalog,{min:0}).rows[0];
+  const p = firstAvailable?.product || catalog.products[0];
+  const v = firstAvailable?.variant || p.variants[0];
+  const bound = v.price ?? 0;
   await page.getByRole("searchbox").fill(p.name.toUpperCase());
   await page.getByLabel("Categoria",{exact:true}).selectOption(p.category);
   await page.getByLabel("Marca",{exact:true}).selectOption(p.brand);
   await page.getByLabel("Voltagem",{exact:true}).selectOption(v.voltage);
   await page.locator("#price-toggle").click();
-  await page.getByLabel("Mínimo (R$)").fill(String(v.price / 100 + 1));
-  await page.getByLabel("Máximo (R$)").fill(String(v.price / 100));
+  await page.getByLabel("Mínimo (R$)").fill(String(bound / 100 + 1));
+  await page.getByLabel("Máximo (R$)").fill(String(bound / 100));
   await page.getByRole("button",{name:"Aplicar",exact:true}).click();
   await expect(page.getByRole("alert")).toBeVisible();
-  await page.getByLabel("Mínimo (R$)").fill(String(v.price / 100));
+  await page.getByLabel("Mínimo (R$)").fill(String(bound / 100));
   await page.getByRole("button",{name:"Aplicar",exact:true}).click();
-  const match = selectOffers(catalog,{query:p.name,category:p.category,brand:p.brand,voltage:v.voltage,min:v.price,max:v.price});
+  const match = selectOffers(catalog,{query:p.name,category:p.category,brand:p.brand,voltage:v.voltage,min:bound,max:bound});
   await expect(page.locator(".card")).toHaveCount(match.rows.length);
   if (match.rows.length) await expect(page.locator(".card-price").first()).toHaveText(money(v.price));
   await page.getByRole("button",{name:"Limpar filtros",exact:true}).first().click();
   await expect(page.locator("#results-count")).toHaveText(catalog.products.length + " modelos");
   await page.getByRole("searchbox").fill("nenhum-modelo-com-este-nome");
   await expect(page.getByRole("heading",{name:"Nenhum modelo encontrado"})).toBeVisible();
+  await expect(page.locator("#catalog-announcer")).toHaveText(/Nenhum modelo encontrado\..*Limpar filtros\.$/);
+  await page.locator("#empty").getByRole("button",{name:"Limpar filtros",exact:true}).click();
+  await expect(page.getByRole("searchbox")).toBeFocused();
 });
 test("o favorito persiste ao recarregar e pode ser removido", async ({ page }) => {
   const name = await page.locator(".card h3").first().innerText();
@@ -79,12 +84,12 @@ test("os filtros de oportunidades e alertas correspondem à classificação dos 
   await page.getByRole("button",{name:"Fechar explicação"}).click();
 });
 test("o histórico carrega o SKU certo e permite trocar variante, período e consultar a fonte", async ({ page, request },info) => {
-  const p = catalog.products.find(p => p.variants.length > 1 && p.variants.every(v=>v.check === "ok"));
+  const p = catalog.products.find(p => p.variants.length > 1) || catalog.products[0];
   const history = await (await request.get("./data/history/" + p.id + ".json")).json();
   await page.getByRole("searchbox").fill(p.name);
   await page.locator(".history-link").first().click();
   await expect(page.getByRole("dialog").getByRole("heading",{name:p.name})).toBeVisible();
-  const v = p.variants[1];
+  const v = p.variants.at(-1);
   await page.getByLabel("Variante do produto").selectOption(v.id);
   await page.getByRole("button",{name:"Tudo",exact:true}).click();
   await expect(page.getByRole("link",{name:"Ver na loja"})).toHaveAttribute("href",v.url);

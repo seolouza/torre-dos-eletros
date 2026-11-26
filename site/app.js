@@ -75,6 +75,8 @@ function card({ product: p, variant: v, kind }) {
 function showEmpty(symbol, title, message, action) {
   $("empty").innerHTML = icon(symbol) + "<h3>" + escape(title) + "</h3><p>" + escape(message) + "</p>" + (action || "");
   $("empty").hidden = false;
+  const actionLabel = $("empty").querySelector("button, a")?.textContent;
+  $("catalog-announcer").textContent = title + ". " + message + (actionLabel ? " " + actionLabel + "." : "");
 }
 function hasFilters() {
   return ["search", "category", "brand", "voltage"].some(id => $(id).value) || min !== null || max !== null || group !== "all";
@@ -99,7 +101,10 @@ function renderCatalog() {
     btn.setAttribute("aria-pressed", String(active));
     btn.classList.toggle("active", active);
   });
-  if (rows.length) return;
+  if (rows.length) {
+    $("catalog-announcer").textContent = rows.length + (rows.length === 1 ? " modelo encontrado." : " modelos encontrados.");
+    return;
+  }
   const clear = '<button class="outline-btn" id="empty-clear">Limpar filtros</button>';
   if (mode === "favoritos" && !favorites.size) {
     showEmpty("heart", "Seus favoritos começam aqui", "Toque no coração de um produto para acompanhar seu preço neste navegador.",
@@ -110,11 +115,12 @@ function renderCatalog() {
   } else showEmpty("search", "Nenhum modelo encontrado", "Experimente outro termo de busca ou ajuste os filtros.", clear);
 }
 function filterChanged() { limit = 12; renderCatalog(); }
-function resetFilters() {
+function resetFilters(returnFocus = false) {
   for (const id of ["search","category","brand","voltage","price-min","price-max"]) $(id).value = "";
   min = max = null;
   group = "all";
   filterChanged();
+  if (returnFocus) $("search").focus();
 }
 function setPriceOpen(open, returnFocus = false) {
   pricePanel.hidden = !open;
@@ -287,12 +293,12 @@ document.querySelector(".groups").addEventListener("click", e => {
   const btn = e.target.closest("[data-group]");
   if (btn) { group = btn.dataset.group; filterChanged(); }
 });
-$("reset-filters").onclick = resetFilters;
+$("reset-filters").onclick = () => resetFilters(true);
 $("more").onclick = () => {
   const firstNew = limit; limit += 12; renderCatalog();
   $("cards").querySelectorAll("h3 a")[firstNew]?.focus({ preventScroll:true });
 };
-$("empty").onclick = e => { if (e.target.id === "empty-clear") resetFilters(); if (e.target.id === "reload") loadCatalog(); };
+$("empty").onclick = e => { if (e.target.id === "empty-clear") resetFilters(true); if (e.target.id === "reload") loadCatalog(); };
 priceToggle.onclick = () => setPriceOpen(pricePanel.hidden);
 pricePanel.onsubmit = e => {
   e.preventDefault();
