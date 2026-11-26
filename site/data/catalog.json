@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-26T20:45:20.444Z",
+  "generatedAt": "2026-11-26T21:11:31.671Z",
   "currency": "BRL",
   "unit": "centavos",
   "sources": [
@@ -8,7 +8,7 @@
       "id": "brastemp",
       "name": "Brastemp",
       "url": "https://www.brastemp.com.br",
-      "checkedAt": "2026-11-26T20:45:07.332Z",
+      "checkedAt": "2026-11-26T21:11:30.530Z",
       "status": "ok",
       "collected": 8,
       "expected": 8
@@ -17,7 +17,7 @@
       "id": "consul",
       "name": "Consul",
       "url": "https://www.consul.com.br",
-      "checkedAt": "2026-11-26T20:45:13.622Z",
+      "checkedAt": "2026-11-26T21:11:30.978Z",
       "status": "ok",
       "collected": 8,
       "expected": 8
@@ -26,7 +26,7 @@
       "id": "electrolux",
       "name": "Electrolux",
       "url": "https://loja.electrolux.com.br",
-      "checkedAt": "2026-11-26T20:45:17.271Z",
+      "checkedAt": "2026-11-26T21:11:31.342Z",
       "status": "ok",
       "collected": 4,
       "expected": 4
@@ -35,7 +35,7 @@
       "id": "panasonic",
       "name": "Panasonic",
       "url": "https://loja.panasonic.com.br",
-      "checkedAt": "2026-11-26T20:45:20.444Z",
+      "checkedAt": "2026-11-26T21:11:31.671Z",
       "status": "ok",
       "collected": 4,
       "expected": 4
@@ -62,7 +62,7 @@
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/geladeira-inteligente-b--smart-brastemp-frost-free-inverse-500-litros-cor-inox-bre66ak/p?skuId=326199091",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:02.198Z",
+          "observedAt": "2026-11-26T21:11:30.506Z",
           "price": 429900,
           "list": 619800,
           "analysis": {
@@ -97,8 +97,8 @@
           "seller": "Consul",
           "url": "https://www.consul.com.br/maquina-de-lavar-14kg-branca-consul-com-modo-eco-cwn14ab/p?skuId=326199114",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:08.901Z",
-          "price": 183400,
+          "observedAt": "2026-11-26T21:11:30.972Z",
+          "price": 180300,
           "list": 270800,
           "analysis": {
             "kind": "learning",
@@ -113,8 +113,8 @@
           "seller": "Consul",
           "url": "https://www.consul.com.br/maquina-de-lavar-14kg-branca-consul-com-modo-eco-cwn14ab/p?skuId=326199115",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:08.901Z",
-          "price": 183400,
+          "observedAt": "2026-11-26T21:11:30.972Z",
+          "price": 180300,
           "list": 270800,
           "analysis": {
             "kind": "learning",
@@ -148,7 +148,7 @@
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-oven-5-em-1-electrolux-por-rita-lobo-12l-experience--eaf85-/p?skuId=310130036",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:14.442Z",
+          "observedAt": "2026-11-26T21:11:31.338Z",
           "price": 52990,
           "list": 57990,
           "analysis": {
@@ -164,7 +164,7 @@
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-oven-5-em-1-electrolux-por-rita-lobo-12l-experience--eaf85-/p?skuId=310130037",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:14.442Z",
+          "observedAt": "2026-11-26T21:11:31.338Z",
           "price": 52990,
           "list": 57990,
           "analysis": {
@@ -199,7 +199,7 @@
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-st66-black-glass-nn-st66nbru/p?skuId=397977",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:18.271Z",
+          "observedAt": "2026-11-26T21:11:31.668Z",
           "price": 69900,
           "list": 94900,
           "analysis": {
@@ -215,7 +215,7 @@
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-st66-black-glass-nn-st66nbru/p?skuId=397978",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:18.271Z",
+          "observedAt": "2026-11-26T21:11:31.668Z",
           "price": 69900,
           "list": 94900,
           "analysis": {
@@ -250,8 +250,8 @@
           "seller": "Consul",
           "url": "https://www.consul.com.br/fogao-piso-consul-5-bocas-mesa-de-vidro-cfs5var/p?skuId=1882",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:08.901Z",
-          "price": 175700,
+          "observedAt": "2026-11-26T21:11:30.972Z",
+          "price": 182500,
           "list": 245800,
           "analysis": {
             "kind": "learning",
@@ -285,7 +285,7 @@
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/lava-loucas-15-servicos-inox-smart-sensor-blf61ar/p?skuId=326126034",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:02.198Z",
+          "observedAt": "2026-11-26T21:11:30.506Z",
           "price": 332900,
           "list": 512800,
           "analysis": {
@@ -301,7 +301,7 @@
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/lava-loucas-15-servicos-inox-smart-sensor-blf61ar/p?skuId=326126035",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:02.198Z",
+          "observedAt": "2026-11-26T21:11:30.506Z",
           "price": null,
           "list": null,
           "analysis": {
@@ -336,7 +336,7 @@
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/cooktop-a-gas-brastemp-gourmand-5-bocas-bdk75dr/p?skuId=326031145",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:02.198Z",
+          "observedAt": "2026-11-26T21:11:30.506Z",
           "price": 173600,
           "list": 313800,
           "analysis": {
@@ -371,7 +371,7 @@
           "seller": "Consul",
           "url": "https://www.consul.com.br/forno-de-embutir-eletrico-consul-84l-preto-com-timer-autodesligamento-e-grill---cob84be/p?skuId=326183314",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:08.901Z",
+          "observedAt": "2026-11-26T21:11:30.972Z",
           "price": 160900,
           "list": 193600,
           "analysis": {
@@ -387,7 +387,7 @@
           "seller": "Consul",
           "url": "https://www.consul.com.br/forno-de-embutir-eletrico-consul-84l-preto-com-timer-autodesligamento-e-grill---cob84be/p?skuId=326183315",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:08.901Z",
+          "observedAt": "2026-11-26T21:11:30.972Z",
           "price": 170000,
           "list": 193600,
           "analysis": {
@@ -422,7 +422,7 @@
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/geladeira-brastemp-frost-free-inox-385l/p?skuId=326199062",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:02.198Z",
+          "observedAt": "2026-11-26T21:11:30.506Z",
           "price": 274900,
           "list": 339800,
           "analysis": {
@@ -438,7 +438,7 @@
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/geladeira-brastemp-frost-free-inox-385l/p?skuId=326199063",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:02.198Z",
+          "observedAt": "2026-11-26T21:11:30.506Z",
           "price": 274900,
           "list": 339800,
           "analysis": {
@@ -473,7 +473,7 @@
           "seller": "Consul",
           "url": "https://www.consul.com.br/maquina-de-lavar-consul-10-kg-branca-com-dosagem-economica/p?skuId=326199270",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:08.901Z",
+          "observedAt": "2026-11-26T21:11:30.972Z",
           "price": 156600,
           "list": 172800,
           "analysis": {
@@ -489,7 +489,7 @@
           "seller": "Consul",
           "url": "https://www.consul.com.br/maquina-de-lavar-consul-10-kg-branca-com-dosagem-economica/p?skuId=326199271",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:08.901Z",
+          "observedAt": "2026-11-26T21:11:30.972Z",
           "price": 156600,
           "list": 172800,
           "analysis": {
@@ -524,7 +524,7 @@
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-oven-electrolux-rita-lobo-12l-digital-grafite-c--espeto-e-grelhas-antiaderente--eaf90-/p?skuId=310119819",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:14.442Z",
+          "observedAt": "2026-11-26T21:11:31.338Z",
           "price": 74990,
           "list": 79990,
           "analysis": {
@@ -540,7 +540,7 @@
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-oven-electrolux-rita-lobo-12l-digital-grafite-c--espeto-e-grelhas-antiaderente--eaf90-/p?skuId=310120388",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:14.442Z",
+          "observedAt": "2026-11-26T21:11:31.338Z",
           "price": 74990,
           "list": 79990,
           "analysis": {
@@ -575,7 +575,7 @@
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-st55-espelhado-nn-st55lmru/p?skuId=45059",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:18.271Z",
+          "observedAt": "2026-11-26T21:11:31.668Z",
           "price": 59900,
           "list": 85900,
           "analysis": {
@@ -591,7 +591,7 @@
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-st55-espelhado-nn-st55lmru/p?skuId=45060",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:18.271Z",
+          "observedAt": "2026-11-26T21:11:31.668Z",
           "price": 59900,
           "list": 85900,
           "analysis": {
@@ -626,7 +626,7 @@
           "seller": "Consul",
           "url": "https://www.consul.com.br/fogao-de-piso-consul-4-bocas-com-mesa-de-vidro-temperado-cfo4var/p?skuId=1486",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:08.901Z",
+          "observedAt": "2026-11-26T21:11:30.972Z",
           "price": 158100,
           "list": 180800,
           "analysis": {
@@ -661,7 +661,7 @@
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/lava-loucas-14-servicos-smart-sensor-inox-blf60ar/p?skuId=326183255",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:02.198Z",
+          "observedAt": "2026-11-26T21:11:30.506Z",
           "price": 329800,
           "list": 440800,
           "analysis": {
@@ -677,7 +677,7 @@
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/lava-loucas-14-servicos-smart-sensor-inox-blf60ar/p?skuId=326183256",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:02.198Z",
+          "observedAt": "2026-11-26T21:11:30.506Z",
           "price": 329800,
           "list": 440800,
           "analysis": {
@@ -712,8 +712,8 @@
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/cooktop-5-bocas-gas-brastemp-ferro-aramado-chama-simmer-bdd75be/p?skuId=326195896",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:02.198Z",
-          "price": 71600,
+          "observedAt": "2026-11-26T21:11:30.506Z",
+          "price": 76600,
           "list": 80600,
           "analysis": {
             "kind": "learning",
@@ -747,7 +747,7 @@
           "seller": "Consul",
           "url": "https://www.consul.com.br/forno-de-embutir-a-gas-78-litros-preto-com-grill-coa84ce/p?skuId=326183316",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:08.901Z",
+          "observedAt": "2026-11-26T21:11:30.972Z",
           "price": 166600,
           "list": 179600,
           "analysis": {
@@ -782,7 +782,7 @@
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/geladeira-inteligente-b-smart-brastemp-frost-free-3-portas-french-door-630-litros-cor-black-inox-bro88ae/p?skuId=326199398",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:02.198Z",
+          "observedAt": "2026-11-26T21:11:30.506Z",
           "price": 589900,
           "list": 718800,
           "analysis": {
@@ -817,8 +817,8 @@
           "seller": "Consul",
           "url": "https://www.consul.com.br/maquina-de-lavar-consul-16kg-branca-com-modo-eco-cwn16ab/p?skuId=326199266",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:08.901Z",
-          "price": 189895,
+          "observedAt": "2026-11-26T21:11:30.972Z",
+          "price": 191579,
           "list": 221800,
           "analysis": {
             "kind": "learning",
@@ -833,7 +833,7 @@
           "seller": "Consul",
           "url": "https://www.consul.com.br/maquina-de-lavar-consul-16kg-branca-com-modo-eco-cwn16ab/p?skuId=326199267",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:08.901Z",
+          "observedAt": "2026-11-26T21:11:30.972Z",
           "price": 188900,
           "list": 221800,
           "analysis": {
@@ -868,7 +868,7 @@
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-oven-5-em-1-electrolux-por-rita-lobo-12l-experience--eaf86-/p?skuId=310129545",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:14.442Z",
+          "observedAt": "2026-11-26T21:11:31.338Z",
           "price": 46500,
           "list": 49990,
           "analysis": {
@@ -884,7 +884,7 @@
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-oven-5-em-1-electrolux-por-rita-lobo-12l-experience--eaf86-/p?skuId=310130038",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:14.442Z",
+          "observedAt": "2026-11-26T21:11:31.338Z",
           "price": 46500,
           "list": 49990,
           "analysis": {
@@ -919,7 +919,7 @@
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-st26-black-glass-nn-st26sbru/p?skuId=398165",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:18.271Z",
+          "observedAt": "2026-11-26T21:11:31.668Z",
           "price": 49900,
           "list": 59900,
           "analysis": {
@@ -935,7 +935,7 @@
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-st26-black-glass-nn-st26sbru/p?skuId=398166",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:18.271Z",
+          "observedAt": "2026-11-26T21:11:31.668Z",
           "price": 49900,
           "list": 59900,
           "analysis": {
@@ -970,8 +970,8 @@
           "seller": "Consul",
           "url": "https://www.consul.com.br/fogao-piso-consul-6-bocas-cfs6nar/p?skuId=1877",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:08.901Z",
-          "price": 198900,
+          "observedAt": "2026-11-26T21:11:30.972Z",
+          "price": 203500,
           "list": 297400,
           "analysis": {
             "kind": "learning",
@@ -1005,7 +1005,7 @@
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/lava-loucas-brastemp-8-servicos-preta-blf08ae/p?skuId=326125408",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:02.198Z",
+          "observedAt": "2026-11-26T21:11:30.506Z",
           "price": 163100,
           "list": 236200,
           "analysis": {
@@ -1021,7 +1021,7 @@
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/lava-loucas-brastemp-8-servicos-preta-blf08ae/p?skuId=326125409",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:02.198Z",
+          "observedAt": "2026-11-26T21:11:30.506Z",
           "price": 163100,
           "list": 236200,
           "analysis": {
@@ -1056,7 +1056,7 @@
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-electrolux-por-rita-lobo-7l-experience-eaf180/p?skuId=310128196",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:14.442Z",
+          "observedAt": "2026-11-26T21:11:31.338Z",
           "price": 73990,
           "list": 85990,
           "analysis": {
@@ -1072,7 +1072,7 @@
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-electrolux-por-rita-lobo-7l-experience-eaf180/p?skuId=310128197",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:14.442Z",
+          "observedAt": "2026-11-26T21:11:31.338Z",
           "price": 73990,
           "list": 85990,
           "analysis": {
@@ -1107,7 +1107,7 @@
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-cd89-black-glass-nn-cd89nbru/p?skuId=397979",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:18.271Z",
+          "observedAt": "2026-11-26T21:11:31.668Z",
           "price": 129900,
           "list": 209900,
           "analysis": {
@@ -1123,7 +1123,7 @@
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-cd89-black-glass-nn-cd89nbru/p?skuId=397982",
           "check": "ok",
-          "observedAt": "2026-11-26T20:45:18.271Z",
+          "observedAt": "2026-11-26T21:11:31.668Z",
           "price": 129900,
           "list": 209900,
           "analysis": {
