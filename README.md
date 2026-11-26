@@ -1,18 +1,28 @@
 # Torre dos Eletros
 
-Radar brasileiro de preços de eletrodomésticos. O catálogo permite filtrar por categoria, marca, voltagem e faixa de preço, salvar favoritos neste navegador e consultar o histórico de cada variante. [Abrir o site](https://seolouza.github.io/torre-dos-eletros/)
+Radar brasileiro de preços de eletrodomésticos. Compare ofertas por loja, categoria, marca, voltagem e faixa de preço, salve favoritos e consulte o histórico de cada variante. [Abrir o site](https://seolouza.github.io/torre-dos-eletros/)
 
 ## De onde vêm os dados
 
-O coletor consulta por ID fixo os catálogos VTEX das lojas oficiais de Brastemp, Consul, Electrolux e Panasonic. A seleção inicial cobre 24 modelos de oito categorias. Cada detalhe apresenta o SKU, o vendedor, a página da variante, a consulta pública de origem e o horário de Brasília. As fotos dos produtos vêm das lojas. A imagem de capa é uma ilustração editorial.
+O coletor consulta por ID fixo os catálogos públicos das lojas de fábrica Brastemp, Consul, Electrolux e Panasonic. A seleção inclui fogões de embutir, fogões de piso, cooktops, fornos, depuradores e secadoras. As fotos dos produtos vêm das lojas. A imagem de capa é uma ilustração editorial.
+
+| Varejista | Origem do preço | Identificação da oferta |
+| --- | --- | --- |
+| Fast Shop | Catálogo público da própria loja | Produto, SKU, EAN, voltagem e vendedor Fast Shop |
+| Amazon Brasil | Cupoom e RedeAchados | ASIN e modelo do anúncio, com vendedor e horário quando publicados |
+| Magalu | Catálogo público do Jota Agora | SKU do Magalu, voltagem ou código comercial da variante, vendedor e preço no Pix |
+
+O detalhe de cada oferta mostra o vendedor, a condição de pagamento, o horário da leitura, a fonte e o link de compra. No Magalu, a última mudança publicada pode anteceder a consulta ao comparador. Na Amazon, um horário publicado sem data é identificado dessa forma. Os valores dos intermediários recebem a indicação **Via comparador**.
 
 Os registros usam centavos de real e data ISO em UTC. A série de cada produto distingue SKU, voltagem e vendedor. O campo de preço usa o valor de venda publicado na oferta, sem frete ou cupom. O preço “de” anunciado fica em outro campo. Produtos sem estoque recebem preço nulo. Uma falha de consulta preserva as leituras já obtidas e interrompe a classificação da variante. A interface também sinaliza leituras com mais de 12 horas. O gráfico interrompe a linha se há indisponibilidade ou um intervalo maior que nove horas.
 
-O catálogo atual fica em [site/data/catalog.json](site/data/catalog.json). Os registros por SKU ficam em [site/data/history](site/data/history). O histórico começa no primeiro acesso bem-sucedido a cada oferta. Os favoritos usam armazenamento local do navegador.
+O catálogo de fábrica, as ofertas adicionais e as coletas por SKU estão nos arquivos públicos. [Catálogo](site/data/catalog.json), [varejistas](site/data/retail.json) e [registros por SKU](site/data/history)
+
+**Histórico anterior** reúne datas e preços publicados por Cupoom, FarejaPreço, Jota Agora, Shoprime, RedeAchados, CaiuPreço e IA da Economia. Cada série informa modelo, loja ou conjunto de anúncios, fonte, condições e voltagem disponível. O importador guarda as datas civis publicadas. Nas séries com horários Unix, usa o dia em Brasília. Uma promoção com período só fornece um ponto na data de início. Dias sem registro ficam em branco. [Séries e fontes](site/data/market-history.json)
 
 ## Como o radar classifica
 
-A referência é a mediana das medianas diárias nos 30 dias de calendário anteriores, no fuso de Brasília. São necessários pelo menos sete dias distintos com preços disponíveis. Uma variante em formação aparece como **Em observação**.
+A referência é a mediana das medianas diárias nos 30 dias de calendário anteriores, no fuso de Brasília. São necessários pelo menos sete dias distintos com preços disponíveis. Enquanto as coletas próprias se formam, o radar pode usar uma tabela diária com a mesma loja, vendedor, EAN, voltagem e condição de preço anunciado. A série habilitada para a EAF90 de 127 V vem da tabela da própria Electrolux no FarejaPreço. O detalhe da oferta informa a mediana e o link da série usada. As demais variantes em formação aparecem como **Em observação**.
 
 | Classificação | Critério em relação à referência |
 | --- | --- |
@@ -24,7 +34,7 @@ A referência é a mediana das medianas diárias nos 30 dias de calendário ante
 **Promoção em alerta** tem precedência quando o valor atual permanece em pelo menos 97% da referência e ocorre uma destas situações.
 
 1. A loja anuncia desconto de pelo menos 10% sobre um preço “de” pelo menos 10% acima da referência.
-2. Nas últimas 72 horas, observamos um preço de venda pelo menos 12% acima da referência e 10% acima do valor atual.
+2. Nas últimas 72 horas, as coletas diretas com horário registraram um preço de venda pelo menos 12% acima da referência e 10% acima do valor atual.
 
 O detalhe mostra o motivo e os valores observados. O indicador aponta uma possível falsa promoção. A confirmação de uma conduta comercial exige informações adicionais.
 
@@ -32,11 +42,11 @@ O detalhe mostra o motivo e os valores observados. O indicador aponta uma possí
 
 O GitHub Actions coleta às **03h17, 09h17, 15h17 e 21h17 de Brasília**. O horário de início pode variar com a fila do GitHub. Também é possível iniciar uma coleta manual pela aba Actions. Uma coleta bem-sucedida valida os dados, grava um commit e publica o mesmo catálogo no GitHub Pages. Falha total de coleta preserva a última publicação. Alterações de código em main passam pela suíte funcional e por testes de navegador antes da publicação. [Execuções do radar](https://github.com/seolouza/torre-dos-eletros/actions/workflows/radar.yml)
 
-Para acompanhar outro modelo, adicione seu ID, loja, categoria e título em [scripts/sources.mjs](scripts/sources.mjs). Preços, estoques e séries são gerados pelo coletor.
+Os modelos têm IDs fixos. Para adicionar um varejista, cadastre o identificador exato de cada anúncio e sua origem. Para importar histórico, confira o modelo, a loja, a variante e a data das leituras na página original. [Modelos](scripts/sources.mjs), [ofertas de varejo](scripts/retailers.mjs) e [fontes históricas](scripts/history-sources.mjs)
 
 ## Desenvolvimento
 
-Use Node.js 22 ou posterior. A aplicação e o coletor usam APIs nativas. O Playwright é uma dependência de desenvolvimento.
+Use Node.js 22 ou posterior. O site usa módulos JavaScript nativos, o coletor usa Cheerio para ler as páginas públicas, e os testes de navegador usam Playwright.
 
 ~~~sh
 npm ci

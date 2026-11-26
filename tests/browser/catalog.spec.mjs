@@ -1,11 +1,14 @@
 import { test, expect } from "@playwright/test";
-import { selectOffers, money } from "../../site/model.js";
+import { attachMarket, civilDate, selectOffers, money } from "../../site/model.js";
 
 let catalog;
 test.beforeAll(async ({ request }) => {
-  const response = await request.get("./data/catalog.json");
-  expect(response.ok()).toBe(true);
-  catalog = await response.json();
+  const datasets = await Promise.all(["catalog","retail","market-history"].map(async file => {
+    const response = await request.get("./data/" + file + ".json");
+    expect(response.ok()).toBe(true);
+    return response.json();
+  }));
+  catalog = attachMarket(...datasets);
 });
 test.beforeEach(async ({ page }) => {
   await page.goto("./");
@@ -84,20 +87,20 @@ test("os filtros de oportunidades e alertas correspondem à classificação dos 
   await page.getByRole("button",{name:"Fechar explicação"}).click();
 });
 test("o histórico carrega o SKU certo e permite trocar variante, período e consultar a fonte", async ({ page, request },info) => {
-  const p = catalog.products.find(p => p.variants.length > 1) || catalog.products[0];
+  const p = catalog.products.find(p => p.variants.filter(v=>!v.storeId).length > 1) || catalog.products[0];
   const history = await (await request.get("./data/history/" + p.id + ".json")).json();
   await page.getByRole("searchbox").fill(p.name);
   await page.locator(".history-link").first().click();
   await expect(page.getByRole("dialog").getByRole("heading",{name:p.name})).toBeVisible();
-  const v = p.variants.at(-1);
+  const v = p.variants.filter(v=>!v.storeId).at(-1);
   await page.getByLabel("Variante do produto").selectOption(v.id);
   await page.getByRole("button",{name:"Tudo",exact:true}).click();
   await expect(page.getByRole("link",{name:"Ver na loja"})).toHaveAttribute("href",v.url);
   await expect(page.getByRole("link",{name:"Dados da fonte"})).toHaveAttribute("href",p.api);
   const points = history.variants[v.id].points;
-  await expect(page.locator(".chart circle")).toHaveCount(points.filter(p=>p.price !== null).length);
-  await page.locator(".readings summary").click();
-  await expect(page.locator(".readings tbody tr")).toHaveCount(points.length);
+  await expect(page.locator("#plot .chart circle")).toHaveCount(points.filter(p=>p.price !== null).length);
+  await page.locator("#plot .readings summary").click();
+  await expect(page.locator("#plot .readings tbody tr")).toHaveCount(points.length);
   await page.screenshot({path:info.outputPath("historico.png")});
   const deepLink = page.url();
   await page.keyboard.press("Escape");
@@ -113,7 +116,65 @@ test("erros de catálogo e histórico têm recuperação", async ({ page }) => {
   await page.getByRole("button",{name:"Tentar novamente"}).click();
   await expect(page.locator(".card").first()).toBeVisible();
   await page.route("**/data/history/*.json*",route=>route.fulfill({status:503,body:""}),{times:1});
+  await page.getByLabel("Loja",{exact:true}).selectOption("consul");
   await page.locator(".history-link").first().click();
   await page.getByRole("button",{name:"Tentar novamente"}).click();
-  await expect(page.locator(".readings")).toBeVisible();
+  await expect(page.locator("#plot .readings")).toBeVisible();
+});
+
+test("varejistas têm filtros, vendedor, condição, link de compra e fonte próprios", async ({page},info) => {
+  for (const id of ["amazon","magalu","fastshop"]) {
+    await page.getByLabel("Loja",{exact:true}).selectOption(id);
+    const matches = selectOffers(catalog,{store:id}).rows;
+    expect(matches.length).toBeGreaterThan(0);
+    await expect(page.locator(".card")).toHaveCount(Math.min(12,matches.length));
+    const {product,variant} = matches[0];
+    await expect(page.locator(".card .source-line").last()).toContainText(variant.store);
+    await page.locator(".history-link").first().click();
+    await expect(page.getByRole("link",{name:"Ver na loja"})).toHaveAttribute("href",variant.url);
+    await expect(page.getByRole("link",{name:"Dados da fonte"})).toHaveAttribute("href",variant.evidenceUrl);
+    await expect(page.locator(".source-time")).toContainText(variant.payment);
+    if (variant.indirect) await expect(page.locator(".detail-top")).toContainText("via " + variant.provider);
+    await page.locator(".compare summary").click();
+    const other = product.variants.find(v=>v.id !== variant.id);
+    await expect(page.locator(".compare li")).toHaveCount(product.variants.length);
+    if (id === "amazon") await page.screenshot({path:info.outputPath("comparar-lojas.png")});
+    await page.locator('[data-offer="' + other.id + '"]').click();
+    await expect(page.getByLabel("Variante do produto")).toHaveValue(other.id);
+    await expect(page.getByRole("link",{name:"Ver na loja"})).toHaveAttribute("href",other.url);
+    await page.getByRole("button",{name:"Fechar histórico"}).click();
+  }
+});
+
+test("fogões de embutir têm histórico datado com gráfico e acesso à publicação original", async ({page},info) => {
+  await page.getByLabel("Categoria",{exact:true}).selectOption("Fogões de embutir");
+  expect(await page.locator(".card").count()).toBeGreaterThanOrEqual(6);
+  await page.getByRole("button",{name:"Com histórico anterior"}).click();
+  const target = catalog.products.find(p=>p.category === "Fogões de embutir" && p.archives.length);
+  await page.getByRole("searchbox").fill(target.name);
+  await page.locator(".history-link").click();
+  const series = target.archives[0];
+  await page.locator("#archive-series").selectOption(series.id);
+  await expect(page.locator("#archive-plot .chart circle")).toHaveCount(series.points.length);
+  await expect(page.getByRole("link",{name:"Conferir em " + series.provider})).toHaveAttribute("href",series.url);
+  await page.locator(".archive-readings summary").click();
+  await expect(page.locator(".archive-readings tbody tr")).toHaveCount(series.points.length);
+  const p = series.points[0];
+  const row = page.locator(".archive-readings tbody tr").filter({hasText:civilDate(p.date)}).filter({hasText:money(p.price)});
+  await expect(row.first()).toBeVisible();
+  await expect(row.first().locator("td").first()).toHaveText(civilDate(p.date));
+  await page.locator(".archive-readings summary").click();
+  await page.locator("#archive-title").scrollIntoViewIfNeeded();
+  await page.screenshot({path:info.outputPath("historico-anterior.png")});
+});
+
+test("o catálogo continua acessível se o histórico externo não carregar", async ({page}) => {
+  await page.route("**/data/market-history.json",route=>route.fulfill({status:503,body:""}),{times:1});
+  await page.reload();
+  await expect(page.locator(".card").first()).toBeVisible();
+  await expect(page.locator("#data-status")).toBeVisible();
+  await page.getByRole("button",{name:"Recarregar dados"}).click();
+  await expect(page.locator("#data-status")).toBeHidden();
+  await page.getByRole("button",{name:"Com histórico anterior"}).click();
+  await expect(page.locator(".card").first()).toBeVisible();
 });

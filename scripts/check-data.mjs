@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
-import { analyze } from "../site/model.js";
+import { analyze, dayKey } from "../site/model.js";
 import { sources, watchlist, endpoint } from "./sources.mjs";
+import { retailId, retailListings, retailStores } from "./retailers.mjs";
+import { historySources } from "./history-sources.mjs";
 
 const site = new URL("../site/", import.meta.url);
 const get = async file => JSON.parse(await readFile(new URL(file,site),"utf8"));
@@ -59,3 +61,64 @@ for (const p of catalog.products) {
   }
 }
 console.log(catalog.products.length + " modelos, " + count + " variantes e " + observations + " registros validados.");
+
+const retail = await get("data/retail.json");
+assert.equal(retail.version,1);
+unique(retail.offers.map(v=>v.id));
+assert.deepEqual(retail.sources.map(s=>s.id).sort(),retailStores.map(s=>s.id).sort());
+for (const source of retail.sources) {
+  assert.equal(source.expected,retailListings.filter(l=>l.storeId === source.id).length);
+  const confirmed = retail.offers.filter(o=>o.storeId === source.id && ["ok","dated"].includes(o.check));
+  assert.equal(source.collected,confirmed.length);
+}
+for (const v of retail.offers) {
+  const listing = retailListings.find(l=>retailId(l) === v.id);
+  assert(listing,v.id);
+  const product = catalog.products.find(p=>p.id === listing.productId);
+  assert(product && product.sourceName.toUpperCase().includes(listing.model),v.productId);
+  for (const field of ["productId","sku","voltage","sellerId","seller","basis","payment","provider","evidenceUrl","gtin","indirect"]) assert.equal(v[field],listing[field],v.id + " " + field);
+  if (v.gtin) assert(product.variants.some(official=>official.gtin === v.gtin));
+  assert.equal(new URL(v.url).origin,new URL(retailStores.find(s=>s.id === v.storeId).url).origin);
+  assert.equal(new URL(v.evidenceUrl).protocol,"https:");
+  if (listing.url) assert.equal(v.url,listing.url);
+  else assert.equal(new URL(v.url).searchParams.get("skuId"),v.sku);
+  assert(["ok","dated","error"].includes(v.check));
+  let prev = -Infinity;
+  for (const point of v.points) {
+    const time = Date.parse(point.at);
+    assert(time > prev && time <= Date.parse(v.checkedAt),v.id);
+    assert(point.price === null || Number.isSafeInteger(point.price) && point.price > 0);
+    if (point.list !== undefined) assert(Number.isSafeInteger(point.list) && point.price && point.list > point.price);
+    prev = time;
+  }
+  const last = v.points.at(-1);
+  assert.equal(v.observedAt,last.at);
+  assert.equal(v.price,last.price);
+  assert.equal(v.list,last.list ?? null);
+  assert.deepEqual(v.analysis,v.indirect ? {kind:"reference",days:0} : analyze(v.points));
+}
+const archive = await get("data/market-history.json");
+assert.equal(archive.version,1);
+unique(archive.series.map(s=>s.id));
+let dated = 0;
+for (const s of archive.series) {
+  const config = historySources.find(c=>c.id === s.id);
+  assert(config && s.points.length,s.id);
+  for (const key of Object.keys(config)) assert.deepEqual(s[key],config[key],s.id + " " + key);
+  const product = catalog.products.find(p=>p.id === s.productId);
+  assert(product,s.productId);
+  if (s.gtin) assert(product.variants.some(v=>v.gtin === s.gtin),s.id);
+  assert.equal(new URL(s.url).protocol,"https:");
+  const retrieved = dayKey(s.retrievedAt);
+  unique(s.points.map(p=>p.date + "/" + p.price));
+  let prev = "";
+  for (const point of s.points) {
+    assert.match(point.date,/^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(new Date(point.date).toISOString().slice(0,10),point.date);
+    assert(point.date >= prev && point.date < retrieved,s.id);
+    assert(Number.isSafeInteger(point.price) && point.price > 0);
+    prev = point.date;
+    dated++;
+  }
+}
+console.log(retail.offers.length + " ofertas adicionais e " + dated + " preços anteriores em " + archive.series.length + " séries validados.");

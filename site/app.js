@@ -1,8 +1,8 @@
-import { DAY, HOUR, ZONE, dateTime, money, selectOffers, signals, signalFor } from "./model.js";
+import { DAY, HOUR, ZONE, attachMarket, dateTime, money, selectOffers, signals, signalFor } from "./model.js";
 import { priceChart } from "./chart.js";
+import { archiveSection, compareStores, drawArchive, escape, offerDate } from "./market-view.js";
 
 const $ = id => document.getElementById(id);
-const escape = text => String(text ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[ch]);
 const icon = name => '<svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#' + name + '"></use></svg>';
 document.querySelectorAll("[data-icon]").forEach(el => { el.innerHTML = icon(el.dataset.icon); });
 const storageKey = "torre-dos-eletros:favoritos:v1";
@@ -22,7 +22,10 @@ const palette = { "Geladeiras":"#eeedf8", "Lavadoras":"#eaf0f4", "Air fryers":"#
 const productHref = (p, v) => "#produto/" + encodeURIComponent(p.id) + "/" + encodeURIComponent(v.id);
 const photoSrc = product => product.image?.local ? "./" + product.image.local : product.image?.source;
 const signal = kind => '<span class="signal ' + signals[kind].group + '">' + signals[kind].label + '</span>';
-const variantLabel = (p, v) => p.variants.filter(a => a.voltage === v.voltage).length > 1 ? v.voltage + " · SKU " + v.sku : v.voltage;
+const variantLabel = (p, v) => {
+  const label = (v.store || p.store) + " · " + v.voltage;
+  return p.variants.filter(a => a.storeId === v.storeId && a.voltage === v.voltage).length > 1 ? label + " · " + v.sku : label;
+};
 
 function say(text) {
   $("toast").textContent = text;
@@ -68,7 +71,8 @@ function card({ product: p, variant: v, kind }) {
     '</span></div><h3><a href="' + url + '" title="' + escape(p.name) + '">' + escape(p.name) + '</a></h3>' +
     '<div class="price-block">' + (kind === "stale" && v.price !== null ? '<span class="source-line">Último preço observado</span>' : '') +
     '<div class="card-price' + (v.price === null ? ' missing' : '') + '">' + price + '</div>' +
-    '<div class="source-line">' + icon("store") + 'Loja ' + escape(p.store) + '</div></div>' +
+    '<div class="source-line">' + icon("store") + escape(v.store || p.store) +
+    (v.indirect ? ' · via ' + escape(v.provider) : '') + (v.basis === "pix" ? ' · Pix' : '') + '</div></div>' +
     '<div class="card-bottom">' + signal(kind) + '<a class="history-link" href="' + url + '" aria-label="Histórico de ' +
     escape(p.name) + '">' + icon("chart") + 'Histórico</a></div></div></article>';
 }
@@ -79,12 +83,12 @@ function showEmpty(symbol, title, message, action) {
   $("catalog-announcer").textContent = title + ". " + message + (actionLabel ? " " + actionLabel + "." : "");
 }
 function hasFilters() {
-  return ["search", "category", "brand", "voltage"].some(id => $(id).value) || min !== null || max !== null || group !== "all";
+  return ["search", "category", "brand", "voltage", "store"].some(id => $(id).value) || min !== null || max !== null || group !== "all";
 }
 function renderCatalog() {
   if (!catalog) return;
   const o = { query: $("search").value, category: $("category").value, brand: $("brand").value, voltage: $("voltage").value,
-    min, max, group, sort: $("sort").value, favorites: mode === "favoritos" ? favorites : null };
+    store: $("store").value, min, max, group, sort: $("sort").value, favorites: mode === "favoritos" ? favorites : null };
   const { rows } = selectOffers(catalog, o);
   $("cards").innerHTML = rows.slice(0, limit).map(card).join("");
   $("cards").setAttribute("aria-busy", "false");
@@ -93,7 +97,7 @@ function renderCatalog() {
   $("results-count").textContent = rows.length + (rows.length === 1 ? " modelo" : " modelos");
   $("reset-filters").hidden = !hasFilters();
   document.querySelector(".catalog-toolbar").classList.toggle("unfiltered", !hasFilters() && mode === "radar");
-  for (const id of ["category", "brand", "voltage"]) $(id).parentElement.classList.toggle("selected", Boolean($(id).value));
+  for (const id of ["category", "brand", "voltage", "store"]) $(id).parentElement.classList.toggle("selected", Boolean($(id).value));
   priceToggle.classList.toggle("selected", min !== null || max !== null);
   priceToggle.querySelector("span").textContent = min !== null || max !== null ? "Preço •" : "Preço";
   document.querySelectorAll("[data-group]").forEach(btn => {
@@ -109,6 +113,8 @@ function renderCatalog() {
   if (mode === "favoritos" && !favorites.size) {
     showEmpty("heart", "Seus favoritos começam aqui", "Toque no coração de um produto para acompanhar seu preço neste navegador.",
       '<a class="outline-btn" href="#radar">Explorar o radar</a>');
+  } else if (group === "history") {
+    showEmpty("chart","Nenhum histórico anterior nestes filtros","Tente outro modelo ou uma categoria diferente.",clear);
   } else if (group !== "all") {
     const title = group === "good" ? "Nenhuma oportunidade identificada" : "Nenhuma promoção em alerta";
     showEmpty(group === "good" ? "trend" : "shield", title, "O radar precisa de preços em sete dias anteriores para classificar uma oferta que atenda aos filtros.", clear);
@@ -116,7 +122,7 @@ function renderCatalog() {
 }
 function filterChanged() { limit = 12; renderCatalog(); }
 function resetFilters(returnFocus = false) {
-  for (const id of ["search","category","brand","voltage","price-min","price-max"]) $(id).value = "";
+  for (const id of ["search","category","brand","voltage","store","price-min","price-max"]) $(id).value = "";
   min = max = null;
   group = "all";
   filterChanged();
@@ -135,17 +141,24 @@ function setPriceOpen(open, returnFocus = false) {
 function populateCatalog() {
   const products = catalog.products;
   $("stat-products").textContent = products.length + (products.length === 1 ? " modelo" : " modelos");
-  const count = new Set(products.map(p => p.source)).size;
+  const storeIds = new Set(products.flatMap(p => p.variants.map(v => v.storeId || p.source)));
+  const count = storeIds.size;
   $("stat-stores").textContent = count + (count === 1 ? " loja" : " lojas");
   const checked = catalog.sources.every(s => s.status === "ok") && Date.now() - Date.parse(catalog.generatedAt) <= 12*HOUR;
   $("last-update").textContent = (checked ? "Última coleta em " : "Última atualização do catálogo em ") + dateTime(catalog.generatedAt) + " (Brasília)";
   const fields = { category: products.map(p => p.category), brand: products.map(p => p.brand), voltage: products.flatMap(p => p.variants.map(v => v.voltage)) };
   for (const [id, values] of Object.entries(fields)) {
+    $(id).length = 1;
     for (const value of [...new Set(values)].sort((a,b) => a.localeCompare(b, "pt-BR", { numeric:true }))) {
       $(id).append(new Option(value, value));
     }
   }
+  $("store").length = 1;
+  for (const s of catalog.sources.filter(s => storeIds.has(s.id)).sort((a,b) => a.name.localeCompare(b.name,"pt-BR"))) {
+    $("store").append(new Option(s.name,s.id));
+  }
   $("source-list").innerHTML = catalog.sources.map(s => '<li><a href="' + escape(s.url) + '" target="_blank" rel="noopener">' + escape(s.name) + '</a>' +
+    (s.method ? ' · ' + escape(s.method) : '') +
     (s.status === "ok" ? "" : s.status === "partial" ? " • coleta parcial" : " • coleta pendente") + '</li>').join("");
   route();
 }
@@ -154,11 +167,19 @@ async function loadCatalog() {
   $("cards").setAttribute("aria-busy","true");
   $("cards").innerHTML = '<div class="loading-card" aria-hidden="true"></div>'.repeat(4);
   try {
-    const r = await fetch("./data/catalog.json", { cache:"no-cache" });
-    if (!r.ok) throw new Error("catalog");
-    const data = await r.json();
-    if (data.version !== 1 || !Array.isArray(data.products)) throw new Error("schema");
-    catalog = data;
+    async function dataset(name, field) {
+      const r = await fetch("./data/" + name + ".json", { cache:"no-cache" });
+      if (!r.ok) throw new Error(name);
+      const data = await r.json();
+      if (data.version !== 1 || !Array.isArray(data[field])) throw new Error(name);
+      return data;
+    }
+    const [core, retail, archive] = await Promise.allSettled([
+      dataset("catalog","products"), dataset("retail","offers"), dataset("market-history","series"),
+    ]);
+    if (core.status !== "fulfilled") throw core.reason;
+    catalog = attachMarket(core.value, retail.value || { sources:[], offers:[] }, archive.value || {series:[]});
+    $("data-status").hidden = retail.status === "fulfilled" && archive.status === "fulfilled";
     populateCatalog();
   } catch {
     $("cards").textContent = "";
@@ -169,13 +190,15 @@ async function loadCatalog() {
 
 function analysisText(v, kind) {
   const a = v.analysis;
-  if (kind === "stale") return "A última consulta está pendente ou tem mais de 12 horas. Confira a disponibilidade na loja.";
+  if (kind === "stale") return "A confirmação deste valor está pendente. Consulte a oferta na loja para verificar preço e disponibilidade.";
+  if (kind === "reference") return "Preço publicado por " + v.provider + " para este anúncio. Confira o valor e o vendedor na loja antes de comprar.";
   if (kind === "unavailable") return "A loja informou que esta variante estava sem estoque na última consulta.";
   if (kind === "learning") return a.days === 0 ? "Primeiro dia com preço registrado. A classificação precisa de sete dias anteriores com leituras." :
     "Histórico em formação. Já registramos preços em " + a.days + " de sete dias anteriores necessários para a comparação.";
   const percent = (Math.abs(v.price / a.baseline - 1) * 100).toLocaleString("pt-BR", { maximumFractionDigits:1 });
   const delta = v.price === a.baseline ? "O preço atual coincide com a referência" : "O preço atual está " + percent + "% " + (v.price < a.baseline ? "abaixo" : "acima") + " da referência";
-  const reference = delta + " de " + money(a.baseline) + ", calculada com " + a.days + " dias anteriores.";
+  const reference = delta + " de " + money(a.baseline) + ", calculada com " + a.days + " dias anteriores" +
+    (a.provider ? " publicados por " + a.provider + " para a mesma loja, voltagem e código de barras." : ".");
   if (a.reason === "reversal") return reference + " Nas últimas 72 horas chegou a " + money(a.peak) + ". A queda após essa alta manteve o preço perto ou acima do habitual.";
   return kind === "alert" ? reference + " O preço “de” anunciado pela loja pode inflar o desconto." : reference;
 }
@@ -201,25 +224,44 @@ async function openDetail(p, v) {
   const photo = photoSrc(p);
   $("detail-content").innerHTML = '<div class="detail-top"><div class="detail-image">' + (photo ? '<img src="' + escape(photo) + '" alt="">' : icon("box")) +
     '</div><div><span class="brand-tag">' + escape(p.brand) + ' / ' + escape(p.category) + '</span><h2 id="detail-title">' + escape(p.name) +
-    '</h2><div class="source-line">' + icon("store") + 'Loja ' + escape(p.store) + '</div></div></div>' +
-    '<label class="variant-field">Variante<select id="detail-variant" aria-label="Variante do produto">' +
+    '</h2><div class="source-line">' + icon("store") + escape(v.store || p.store) + (v.indirect ? ' · via ' + escape(v.provider) : '') + '</div></div></div>' +
+    '<label class="variant-field">Loja e voltagem<select id="detail-variant" aria-label="Variante do produto">' +
     p.variants.map(other => '<option value="' + escape(other.id) + '"' + (v.id === other.id ? " selected" : "") + '>' + escape(variantLabel(p,other)) + '</option>').join("") +
     '</select></label><div class="detail-tools"><div><div class="dialog-price"><strong>' + (v.price === null ? "Sem preço disponível" : money(v.price)) +
-    '</strong>' + signal(kind) + '</div><p class="source-time">Consultado em ' + dateTime(v.observedAt) + ' (Brasília)</p></div>' +
+    '</strong>' + signal(kind) + '</div><p class="source-time">' + escape(v.payment || "Preço anunciado") +
+    ' · ' + escape(offerDate(v)) + '</p></div>' +
     '<a class="store-link" href="' + escape(v.url) + '" target="_blank" rel="noopener">Ver na loja</a></div><p>' + escape(analysisText(v,kind)) + '</p>' +
-    (v.list ? '<p class="source-meta">Preço “de” informado pela loja na coleta: ' + money(v.list) + '.</p>' : '') +
-    '<div class="chart-header"><h3>Histórico de preços</h3><div class="chart-periods" role="group" aria-label="Período do gráfico">' +
+    (v.analysis.url ? '<p class="source-meta"><a target="_blank" rel="noopener" href="' + escape(v.analysis.url) + '">Ver histórico usado na classificação</a></p>' : '') +
+    '<p class="source-meta">SKU ' + escape(v.sku) + ' · Vendedor ' + escape(v.seller) + ' · <a href="' +
+    escape(v.evidenceUrl || p.api) + '" target="_blank" rel="noopener">Dados da fonte</a></p>' +
+    (v.list ? '<p class="source-meta">A loja anunciou o preço “de” de ' + money(v.list) + '.</p>' : '') +
+    compareStores(p,v) + archiveSection(p,v) +
+    '<div class="chart-header"><h3>Coletas da Torre</h3><div class="chart-periods" role="group" aria-label="Período do gráfico">' +
     [7,30,90,0].map(n => '<button type="button" data-range="' + n + '" aria-pressed="' + (range === n) + '">' + (n ? n + ' dias' : 'Tudo') + '</button>').join("") +
-    '</div></div><div id="plot"><p>Carregando registros…</p></div><p class="source-meta">SKU ' + escape(v.sku) + ' · Vendedor ' +
-    escape(v.seller) + ' · <a href="' + escape(p.api) + '" target="_blank" rel="noopener">Dados da fonte</a></p>';
+    '</div></div><div id="plot"><p>Carregando registros…</p></div>';
   if (!detail.open) detail.showModal();
-  $("detail-variant").onchange = e => {
-    const next = p.variants.find(other => other.id === e.target.value);
+  if ($("archive-series")) {
+    const changeArchive = () => {
+      const series = p.archives.find(s => s.id === $("archive-series").value);
+      $("archive-plot").innerHTML = drawArchive(series,$("archive-plot").clientWidth,v,v.store || p.store);
+    };
+    $("archive-series").onchange = changeArchive;
+    changeArchive();
+  }
+  function changeOffer(id) {
+    const next = p.variants.find(other => other.id === id);
     history.replaceState(history.state, "", productHref(p,next));
     openDetail(p,next);
     $("detail-variant").focus();
-  };
+  }
+  $("detail-variant").onchange = e => changeOffer(e.target.value);
+  document.querySelectorAll("[data-offer]").forEach(b => b.onclick = () => changeOffer(b.dataset.offer));
   try {
+    if (v.storeId) {
+      detailData = {points:v.points};
+      drawJournal();
+      return;
+    }
     let journal = journals.get(p.id);
     if (!journal) {
       const r = await fetch("./data/history/" + encodeURIComponent(p.id) + ".json?t=" + encodeURIComponent(catalog.generatedAt));
@@ -288,7 +330,8 @@ $("cards").addEventListener("error", e => {
   if (e.target.tagName === "IMG") { e.target.hidden = true; e.target.nextElementSibling.hidden = false; }
 },true);
 $("search").addEventListener("input", filterChanged);
-for (const id of ["category","brand","voltage","sort"]) $(id).addEventListener("change", filterChanged);
+for (const id of ["category","brand","voltage","store","sort"]) $(id).addEventListener("change", filterChanged);
+$("data-retry").onclick = loadCatalog;
 document.querySelector(".groups").addEventListener("click", e => {
   const btn = e.target.closest("[data-group]");
   if (btn) { group = btn.dataset.group; filterChanged(); }

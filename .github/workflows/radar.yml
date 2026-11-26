@@ -27,6 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
       - name: Coletar nas lojas
         if: github.event_name != 'push'
         run: npm run collect
@@ -34,9 +35,7 @@ jobs:
       - run: npm run check:data
       - name: Instalar testes de interface
         if: github.event_name == 'push'
-        run: |
-          npm ci
-          npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium
       - name: Testar no celular e no desktop
         if: github.event_name == 'push'
         run: npm run test:browser

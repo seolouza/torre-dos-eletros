@@ -1,0 +1,1119 @@
+{
+  "version": 1,
+  "series": [
+    {
+      "id": "caiupreco-st66-ml-127",
+      "productId": "panasonic-45222",
+      "model": "NN-ST66NBRU",
+      "gtin": null,
+      "voltage": "127 V",
+      "store": "Mercado Livre",
+      "seller": null,
+      "provider": "CaiuPreço",
+      "url": "https://caiupreco.com.br/produto/microondas-panasonic-nn-st66nbru-black-glass-34l-dupla-refeicao-mlb22491295",
+      "condition": "Preços publicados para o anúncio MLB22491295. Cada intervalo usa a data de início publicada.",
+      "kind": "promotion",
+      "retrievedAt": "2026-11-26T22:25:09.606Z",
+      "points": [
+        {
+          "date": "2026-10-01",
+          "price": 64710
+        },
+        {
+          "date": "2026-10-04",
+          "price": 71900
+        },
+        {
+          "date": "2026-10-23",
+          "price": 65610
+        },
+        {
+          "date": "2026-10-28",
+          "price": 67000
+        },
+        {
+          "date": "2026-10-30",
+          "price": 65228
+        }
+      ]
+    },
+    {
+      "id": "cupoom-blf61ar-fastshop-127",
+      "productId": "brastemp-20101459",
+      "model": "BLF61AR",
+      "gtin": "7891129582026",
+      "voltage": "127 V",
+      "store": "Fast Shop",
+      "seller": null,
+      "provider": "Cupoom",
+      "url": "https://cupoom.com.br/produtos/lava-loucas-brastemp-com-smart-sensor-inox-com-15-servicos-05-ljazaz9",
+      "condition": "Capturas do anúncio. A fonte não especifica pagamento, frete ou cupom por leitura.",
+      "kind": "tracking",
+      "retrievedAt": "2026-11-26T22:25:08.995Z",
+      "points": [
+        {
+          "date": "2026-10-27",
+          "price": 318900
+        },
+        {
+          "date": "2026-10-28",
+          "price": 350900
+        },
+        {
+          "date": "2026-10-30",
+          "price": 349900
+        },
+        {
+          "date": "2026-11-03",
+          "price": 347900
+        },
+        {
+          "date": "2026-11-05",
+          "price": 350900
+        },
+        {
+          "date": "2026-11-10",
+          "price": 315900
+        },
+        {
+          "date": "2026-11-10",
+          "price": 346900
+        },
+        {
+          "date": "2026-11-11",
+          "price": 346900
+        },
+        {
+          "date": "2026-11-11",
+          "price": 389900
+        },
+        {
+          "date": "2026-11-13",
+          "price": 349900
+        },
+        {
+          "date": "2026-11-13",
+          "price": 369900
+        },
+        {
+          "date": "2026-11-14",
+          "price": 369900
+        },
+        {
+          "date": "2026-11-16",
+          "price": 349900
+        },
+        {
+          "date": "2026-11-17",
+          "price": 345900
+        },
+        {
+          "date": "2026-11-21",
+          "price": 375900
+        },
+        {
+          "date": "2026-11-24",
+          "price": 349900
+        }
+      ]
+    },
+    {
+      "id": "cupoom-brm46mk-americanas-220",
+      "productId": "brastemp-20127851",
+      "model": "BRM46MK",
+      "gtin": "7891129598799",
+      "voltage": "220 V",
+      "store": "Americanas",
+      "seller": null,
+      "provider": "Cupoom",
+      "url": "https://cupoom.com.br/produtos/geladeira-refrigerador-brastemp-frost-free-duplex-385l-brm46mk-evox-n3pn8mi",
+      "condition": "Capturas do anúncio. A fonte não especifica pagamento, frete ou cupom por leitura.",
+      "kind": "tracking",
+      "retrievedAt": "2026-11-26T22:25:09.008Z",
+      "points": [
+        {
+          "date": "2026-10-27",
+          "price": 319900
+        },
+        {
+          "date": "2026-10-30",
+          "price": 294900
+        },
+        {
+          "date": "2026-10-30",
+          "price": 310421
+        },
+        {
+          "date": "2026-10-31",
+          "price": 299245
+        },
+        {
+          "date": "2026-11-01",
+          "price": 319900
+        },
+        {
+          "date": "2026-11-03",
+          "price": 310421
+        },
+        {
+          "date": "2026-11-05",
+          "price": 294900
+        },
+        {
+          "date": "2026-11-06",
+          "price": 310421
+        },
+        {
+          "date": "2026-11-07",
+          "price": 294900
+        },
+        {
+          "date": "2026-11-09",
+          "price": 294900
+        },
+        {
+          "date": "2026-11-09",
+          "price": 319900
+        },
+        {
+          "date": "2026-11-10",
+          "price": 305158
+        },
+        {
+          "date": "2026-11-11",
+          "price": 276900
+        },
+        {
+          "date": "2026-11-11",
+          "price": 289900
+        },
+        {
+          "date": "2026-11-11",
+          "price": 294632
+        },
+        {
+          "date": "2026-11-12",
+          "price": 305158
+        },
+        {
+          "date": "2026-11-13",
+          "price": 319900
+        },
+        {
+          "date": "2026-11-14",
+          "price": 305158
+        },
+        {
+          "date": "2026-11-15",
+          "price": 289900
+        },
+        {
+          "date": "2026-11-15",
+          "price": 305158
+        },
+        {
+          "date": "2026-11-16",
+          "price": 289900
+        },
+        {
+          "date": "2026-11-16",
+          "price": 305158
+        },
+        {
+          "date": "2026-11-17",
+          "price": 319900
+        },
+        {
+          "date": "2026-11-19",
+          "price": 289368
+        },
+        {
+          "date": "2026-11-20",
+          "price": 274900
+        },
+        {
+          "date": "2026-11-21",
+          "price": 274900
+        },
+        {
+          "date": "2026-11-21",
+          "price": 319900
+        },
+        {
+          "date": "2026-11-22",
+          "price": 274900
+        },
+        {
+          "date": "2026-11-22",
+          "price": 289368
+        },
+        {
+          "date": "2026-11-23",
+          "price": 289368
+        },
+        {
+          "date": "2026-11-24",
+          "price": 315684
+        },
+        {
+          "date": "2026-11-25",
+          "price": 274900
+        },
+        {
+          "date": "2026-11-25",
+          "price": 289368
+        }
+      ]
+    },
+    {
+      "id": "cupoom-byo4ebr-fastshop",
+      "productId": "brastemp-2016489",
+      "model": "BYO4EBR",
+      "gtin": "7891129530331",
+      "voltage": "Bivolt",
+      "store": "Fast Shop",
+      "seller": null,
+      "provider": "Cupoom",
+      "url": "https://cupoom.com.br/produtos/fogao-brastemp-4-bocas-de-embutir-inox-com-dupla-chama-e-grades-u4vzfn1",
+      "condition": "Capturas do anúncio. A fonte não especifica pagamento, frete ou cupom por leitura.",
+      "kind": "tracking",
+      "retrievedAt": "2026-11-26T22:25:08.989Z",
+      "points": [
+        {
+          "date": "2026-10-27",
+          "price": 181900
+        },
+        {
+          "date": "2026-10-28",
+          "price": 146900
+        },
+        {
+          "date": "2026-10-30",
+          "price": 145900
+        },
+        {
+          "date": "2026-11-03",
+          "price": 174900
+        },
+        {
+          "date": "2026-11-09",
+          "price": 179900
+        },
+        {
+          "date": "2026-11-11",
+          "price": 162900
+        },
+        {
+          "date": "2026-11-11",
+          "price": 184900
+        },
+        {
+          "date": "2026-11-14",
+          "price": 175900
+        },
+        {
+          "date": "2026-11-16",
+          "price": 184900
+        },
+        {
+          "date": "2026-11-18",
+          "price": 179900
+        },
+        {
+          "date": "2026-11-20",
+          "price": 177900
+        },
+        {
+          "date": "2026-11-23",
+          "price": 179900
+        },
+        {
+          "date": "2026-11-24",
+          "price": 172900
+        }
+      ]
+    },
+    {
+      "id": "cupoom-bys5pcr-fastshop",
+      "productId": "brastemp-2003590",
+      "model": "BYS5PCR",
+      "gtin": "7891129264625",
+      "voltage": "Bivolt",
+      "store": "Fast Shop",
+      "seller": null,
+      "provider": "Cupoom",
+      "url": "https://cupoom.com.br/produtos/fogao-brastemp-5-bocas-de-embutir-inox-com-turbo-chama-e-touch-timer-yp9adqg",
+      "condition": "Capturas do anúncio. A fonte não especifica pagamento, frete ou cupom por leitura.",
+      "kind": "tracking",
+      "retrievedAt": "2026-11-26T22:25:08.950Z",
+      "points": [
+        {
+          "date": "2026-10-27",
+          "price": 335900
+        },
+        {
+          "date": "2026-10-28",
+          "price": 287900
+        },
+        {
+          "date": "2026-10-30",
+          "price": 308900
+        },
+        {
+          "date": "2026-11-09",
+          "price": 313900
+        },
+        {
+          "date": "2026-11-10",
+          "price": 315900
+        },
+        {
+          "date": "2026-11-12",
+          "price": 317900
+        },
+        {
+          "date": "2026-11-14",
+          "price": 301900
+        },
+        {
+          "date": "2026-11-16",
+          "price": 317900
+        },
+        {
+          "date": "2026-11-20",
+          "price": 314900
+        },
+        {
+          "date": "2026-11-24",
+          "price": 284900
+        }
+      ]
+    },
+    {
+      "id": "fareja-cwn14ab-ml-127",
+      "productId": "consul-20127885",
+      "model": "CWN14AB",
+      "gtin": null,
+      "voltage": "127 V",
+      "store": "Mercado Livre",
+      "seller": null,
+      "provider": "FarejaPreço",
+      "url": "https://farejapreco.com.br/p/mercadolivre-MLB66484708/maquina-de-lavar-consul-14kg-branca-com-modo-eco-cwn14ab",
+      "condition": "Preço anunciado em cada leitura, sem frete, cupom, desconto no Pix ou cashback.",
+      "kind": "tracking",
+      "retrievedAt": "2026-11-26T22:25:09.144Z",
+      "points": [
+        {
+          "date": "2026-10-24",
+          "price": 172900
+        },
+        {
+          "date": "2026-10-25",
+          "price": 170082
+        },
+        {
+          "date": "2026-10-26",
+          "price": 170082
+        },
+        {
+          "date": "2026-10-27",
+          "price": 170082
+        },
+        {
+          "date": "2026-10-28",
+          "price": 170229
+        },
+        {
+          "date": "2026-10-30",
+          "price": 168900
+        },
+        {
+          "date": "2026-10-31",
+          "price": 168316
+        },
+        {
+          "date": "2026-11-01",
+          "price": 161500
+        },
+        {
+          "date": "2026-11-02",
+          "price": 161500
+        },
+        {
+          "date": "2026-11-03",
+          "price": 161500
+        },
+        {
+          "date": "2026-11-04",
+          "price": 174990
+        },
+        {
+          "date": "2026-11-05",
+          "price": 174990
+        },
+        {
+          "date": "2026-11-06",
+          "price": 173900
+        },
+        {
+          "date": "2026-11-07",
+          "price": 173900
+        },
+        {
+          "date": "2026-11-08",
+          "price": 173900
+        },
+        {
+          "date": "2026-11-09",
+          "price": 173900
+        },
+        {
+          "date": "2026-11-10",
+          "price": 173900
+        },
+        {
+          "date": "2026-11-11",
+          "price": 173900
+        },
+        {
+          "date": "2026-11-12",
+          "price": 172990
+        },
+        {
+          "date": "2026-11-13",
+          "price": 157550
+        },
+        {
+          "date": "2026-11-14",
+          "price": 157550
+        },
+        {
+          "date": "2026-11-15",
+          "price": 169900
+        },
+        {
+          "date": "2026-11-16",
+          "price": 178548
+        },
+        {
+          "date": "2026-11-17",
+          "price": 169900
+        },
+        {
+          "date": "2026-11-18",
+          "price": 177700
+        },
+        {
+          "date": "2026-11-19",
+          "price": 169900
+        },
+        {
+          "date": "2026-11-20",
+          "price": 177700
+        },
+        {
+          "date": "2026-11-21",
+          "price": 177700
+        },
+        {
+          "date": "2026-11-22",
+          "price": 177700
+        },
+        {
+          "date": "2026-11-23",
+          "price": 169900
+        }
+      ]
+    },
+    {
+      "id": "fareja-cwn14ab-ml-220",
+      "productId": "consul-20127885",
+      "model": "CWN14AB",
+      "gtin": null,
+      "voltage": "220 V",
+      "store": "Mercado Livre",
+      "seller": null,
+      "provider": "FarejaPreço",
+      "url": "https://farejapreco.com.br/p/mercadolivre-MLB66787132/maquina-de-lavar-consul-14kg-branca-com-modo-eco-cwn14ab",
+      "condition": "Preço anunciado em cada leitura, sem frete, cupom, desconto no Pix ou cashback.",
+      "kind": "tracking",
+      "retrievedAt": "2026-11-26T22:25:09.100Z",
+      "points": [
+        {
+          "date": "2026-10-30",
+          "price": 166310
+        },
+        {
+          "date": "2026-11-12",
+          "price": 174185
+        },
+        {
+          "date": "2026-11-13",
+          "price": 178548
+        },
+        {
+          "date": "2026-11-14",
+          "price": 159999
+        },
+        {
+          "date": "2026-11-15",
+          "price": 159999
+        },
+        {
+          "date": "2026-11-16",
+          "price": 159999
+        },
+        {
+          "date": "2026-11-17",
+          "price": 159999
+        },
+        {
+          "date": "2026-11-18",
+          "price": 159999
+        },
+        {
+          "date": "2026-11-19",
+          "price": 159999
+        },
+        {
+          "date": "2026-11-20",
+          "price": 159999
+        },
+        {
+          "date": "2026-11-21",
+          "price": 159999
+        },
+        {
+          "date": "2026-11-22",
+          "price": 159999
+        },
+        {
+          "date": "2026-11-23",
+          "price": 159999
+        }
+      ]
+    },
+    {
+      "id": "fareja-eaf90-electrolux-127",
+      "productId": "electrolux-2004032",
+      "model": "EAF90",
+      "gtin": "7896347195867",
+      "voltage": "127 V",
+      "store": "Electrolux",
+      "seller": "Electrolux",
+      "provider": "FarejaPreço",
+      "url": "https://farejapreco.com.br/p/awin-17858-43821301168/air-fryer-oven-electrolux-rita-lobo-12l-digital-grafite-c-espeto-e-grelhas-antia",
+      "condition": "Preço anunciado em cada leitura, sem frete, cupom, desconto no Pix ou cashback.",
+      "kind": "tracking",
+      "dailyReference": true,
+      "retrievedAt": "2026-11-26T22:25:09.091Z",
+      "points": [
+        {
+          "date": "2026-10-26",
+          "price": 100990
+        },
+        {
+          "date": "2026-10-27",
+          "price": 107990
+        },
+        {
+          "date": "2026-10-28",
+          "price": 107990
+        },
+        {
+          "date": "2026-10-29",
+          "price": 107990
+        },
+        {
+          "date": "2026-10-30",
+          "price": 99990
+        },
+        {
+          "date": "2026-10-31",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-01",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-02",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-03",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-05",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-06",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-07",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-08",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-09",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-10",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-11",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-12",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-13",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-14",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-15",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-16",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-17",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-19",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-20",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-21",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-22",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-23",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-24",
+          "price": 99990
+        },
+        {
+          "date": "2026-11-25",
+          "price": 99990
+        }
+      ]
+    },
+    {
+      "id": "iada-eaf90-amazon-220",
+      "productId": "electrolux-2004032",
+      "model": "EAF90",
+      "gtin": null,
+      "voltage": "220 V",
+      "store": "Amazon",
+      "seller": null,
+      "provider": "IA da Economia",
+      "url": "https://iadaeconomia.net.br/produto/electrolux-air-fryer-forno-5-x-1-12l-1700w-digital-espeto-gi-47549",
+      "condition": "Preços publicados para o ASIN B0BYK2VCP7. Frete à parte. Consulte na fonte as condições de cada promoção.",
+      "kind": "promotion",
+      "retrievedAt": "2026-11-26T22:25:08.961Z",
+      "points": [
+        {
+          "date": "2026-11-07",
+          "price": 54081
+        },
+        {
+          "date": "2026-11-21",
+          "price": 51081
+        },
+        {
+          "date": "2026-11-24",
+          "price": 45621
+        }
+      ]
+    },
+    {
+      "id": "jota-240428600",
+      "productId": "electrolux-2012927",
+      "model": "EAF85",
+      "gtin": null,
+      "voltage": "127 V",
+      "store": "Magalu",
+      "seller": "Magalu",
+      "provider": "Jota Agora",
+      "url": "https://jotaagora.com.br/p/air-fryer-electrolux-rita-lobo-eaf85-grafite-12l-5311aabr101-1mcyx/",
+      "condition": "Mudanças de preço do anúncio. A forma de pagamento de cada registro anterior não foi especificada.",
+      "kind": "tracking",
+      "sku": "240428600",
+      "retrievedAt": "2026-11-26T22:25:08.975Z",
+      "points": [
+        {
+          "date": "2026-10-14",
+          "price": 54900
+        },
+        {
+          "date": "2026-10-20",
+          "price": 57900
+        },
+        {
+          "date": "2026-10-24",
+          "price": 54852
+        },
+        {
+          "date": "2026-11-09",
+          "price": 53990
+        },
+        {
+          "date": "2026-11-11",
+          "price": 52900
+        },
+        {
+          "date": "2026-11-19",
+          "price": 52010
+        }
+      ]
+    },
+    {
+      "id": "jota-240428700",
+      "productId": "electrolux-2012927",
+      "model": "EAF85",
+      "gtin": null,
+      "voltage": "220 V",
+      "store": "Magalu",
+      "seller": "Magalu",
+      "provider": "Jota Agora",
+      "url": "https://jotaagora.com.br/p/air-fryer-electrolux-rita-lobo-eaf85-grafite-12l-5311aabr201-1ay45/",
+      "condition": "Mudanças de preço do anúncio. A forma de pagamento de cada registro anterior não foi especificada.",
+      "kind": "tracking",
+      "sku": "240428700",
+      "retrievedAt": "2026-11-26T22:25:08.916Z",
+      "points": [
+        {
+          "date": "2026-10-18",
+          "price": 54900
+        },
+        {
+          "date": "2026-11-10",
+          "price": 52900
+        },
+        {
+          "date": "2026-11-17",
+          "price": 54900
+        }
+      ]
+    },
+    {
+      "id": "jota-241075300",
+      "productId": "brastemp-20127872",
+      "model": "BRE66AK",
+      "gtin": null,
+      "voltage": "Bivolt",
+      "store": "Magalu",
+      "seller": "Magalu",
+      "provider": "Jota Agora",
+      "url": "https://jotaagora.com.br/p/geladeira-refrigerador-brastemp-frost-free-inverse-inox-500l-bre66ak-y614f/",
+      "condition": "Mudanças de preço do anúncio. A forma de pagamento de cada registro anterior não foi especificada.",
+      "kind": "tracking",
+      "sku": "241075300",
+      "retrievedAt": "2026-11-26T22:25:08.889Z",
+      "points": [
+        {
+          "date": "2026-10-20",
+          "price": 469900
+        },
+        {
+          "date": "2026-10-20",
+          "price": 474849
+        },
+        {
+          "date": "2026-10-23",
+          "price": 474849
+        },
+        {
+          "date": "2026-10-24",
+          "price": 439899
+        },
+        {
+          "date": "2026-10-29",
+          "price": 459236
+        },
+        {
+          "date": "2026-11-09",
+          "price": 429900
+        },
+        {
+          "date": "2026-11-11",
+          "price": 419900
+        },
+        {
+          "date": "2026-11-12",
+          "price": 459236
+        },
+        {
+          "date": "2026-11-13",
+          "price": 419900
+        },
+        {
+          "date": "2026-11-17",
+          "price": 493905
+        },
+        {
+          "date": "2026-11-21",
+          "price": 479900
+        },
+        {
+          "date": "2026-11-21",
+          "price": 499104
+        },
+        {
+          "date": "2026-11-22",
+          "price": 399900
+        },
+        {
+          "date": "2026-11-24",
+          "price": 499104
+        },
+        {
+          "date": "2026-11-25",
+          "price": 449900
+        }
+      ]
+    },
+    {
+      "id": "jota-241352100",
+      "productId": "consul-20127885",
+      "model": "CWN14AB",
+      "gtin": null,
+      "voltage": "110 V",
+      "store": "Magalu",
+      "seller": "Magalu",
+      "provider": "Jota Agora",
+      "url": "https://jotaagora.com.br/p/lavadora-de-roupas-consul-14kg-cesto-inox-12-programas-branco-cwn14ab-m9t3m/",
+      "condition": "Mudanças de preço do anúncio. A forma de pagamento de cada registro anterior não foi especificada.",
+      "kind": "tracking",
+      "sku": "241352100",
+      "retrievedAt": "2026-11-26T22:25:08.903Z",
+      "points": [
+        {
+          "date": "2026-11-03",
+          "price": 159900
+        },
+        {
+          "date": "2026-11-05",
+          "price": 199900
+        },
+        {
+          "date": "2026-11-10",
+          "price": 189900
+        },
+        {
+          "date": "2026-11-17",
+          "price": 199900
+        }
+      ]
+    },
+    {
+      "id": "jota-241352200",
+      "productId": "consul-20127885",
+      "model": "CWN14AB",
+      "gtin": null,
+      "voltage": "220 V",
+      "store": "Magalu",
+      "seller": "Magalu",
+      "provider": "Jota Agora",
+      "url": "https://jotaagora.com.br/p/lavadora-de-roupas-consul-14kg-cesto-inox-12-programas-branco-cwn14ab-nqxzp/",
+      "condition": "Mudanças de preço do anúncio. A forma de pagamento de cada registro anterior não foi especificada.",
+      "kind": "tracking",
+      "sku": "241352200",
+      "retrievedAt": "2026-11-26T22:25:08.970Z",
+      "points": [
+        {
+          "date": "2026-11-05",
+          "price": 199900
+        },
+        {
+          "date": "2026-11-10",
+          "price": 189900
+        },
+        {
+          "date": "2026-11-12",
+          "price": 199900
+        }
+      ]
+    },
+    {
+      "id": "redeachados-cfs5var-amazon",
+      "productId": "consul-1519",
+      "model": "CFS5VAR",
+      "gtin": null,
+      "voltage": "Bivolt",
+      "store": "Amazon",
+      "seller": null,
+      "provider": "RedeAchados",
+      "url": "https://redeachados.com.br/achado/fogao-consul-5-bocas-cor-inox-com-mesa-de-vidro-e-grade-de-ferro-fundido-cfs5var/",
+      "condition": "Leituras do anúncio Amazon B07FTNP6GV. A fonte não informa pagamento nem frete.",
+      "kind": "tracking",
+      "retrievedAt": "2026-11-26T22:25:09.168Z",
+      "points": [
+        {
+          "date": "2026-10-14",
+          "price": 177300
+        },
+        {
+          "date": "2026-10-15",
+          "price": 175900
+        },
+        {
+          "date": "2026-11-20",
+          "price": 174900
+        }
+      ]
+    },
+    {
+      "id": "redeachados-eaf85-shopee",
+      "productId": "electrolux-2012927",
+      "model": "EAF85",
+      "gtin": null,
+      "voltage": null,
+      "store": "Shopee",
+      "seller": null,
+      "provider": "RedeAchados",
+      "url": "https://redeachados.com.br/achado/air-fryer-oven-electrolux-por-rita-lobo-12l-digital-grafite-experience-1700w-eaf/",
+      "condition": "Leituras do anúncio na Shopee. A fonte não informa voltagem, pagamento ou frete.",
+      "kind": "tracking",
+      "retrievedAt": "2026-11-26T22:25:09.219Z",
+      "points": [
+        {
+          "date": "2026-10-31",
+          "price": 57990
+        },
+        {
+          "date": "2026-11-06",
+          "price": 54990
+        }
+      ]
+    },
+    {
+      "id": "shoprime-cwb10bb",
+      "productId": "consul-20127961",
+      "model": "CWB10BB",
+      "gtin": null,
+      "voltage": null,
+      "store": "Ofertas acompanhadas",
+      "seller": null,
+      "provider": "Shoprime",
+      "url": "https://www.shoprime.com.br/produto/maquina-de-lavar-consul-10-kg-dosagem-economica-cwb10bb-branca",
+      "condition": "A Shoprime reúne preços de anúncios do modelo. A loja, a voltagem e o pagamento de cada ponto não são identificados.",
+      "kind": "tracking",
+      "retrievedAt": "2026-11-26T22:25:08.764Z",
+      "points": [
+        {
+          "date": "2026-08-30",
+          "price": 136791
+        },
+        {
+          "date": "2026-09-02",
+          "price": 134226
+        },
+        {
+          "date": "2026-09-04",
+          "price": 134900
+        },
+        {
+          "date": "2026-09-08",
+          "price": 149140
+        },
+        {
+          "date": "2026-09-09",
+          "price": 145403
+        },
+        {
+          "date": "2026-09-12",
+          "price": 143900
+        },
+        {
+          "date": "2026-09-17",
+          "price": 141100
+        },
+        {
+          "date": "2026-09-25",
+          "price": 164800
+        },
+        {
+          "date": "2026-10-06",
+          "price": 155100
+        },
+        {
+          "date": "2026-10-12",
+          "price": 136714
+        },
+        {
+          "date": "2026-10-15",
+          "price": 160085
+        },
+        {
+          "date": "2026-10-18",
+          "price": 160287
+        },
+        {
+          "date": "2026-10-19",
+          "price": 108000
+        },
+        {
+          "date": "2026-10-23",
+          "price": 161297
+        },
+        {
+          "date": "2026-10-26",
+          "price": 159900
+        },
+        {
+          "date": "2026-10-28",
+          "price": 132700
+        },
+        {
+          "date": "2026-11-01",
+          "price": 153700
+        },
+        {
+          "date": "2026-11-05",
+          "price": 136200
+        },
+        {
+          "date": "2026-11-09",
+          "price": 161600
+        },
+        {
+          "date": "2026-11-14",
+          "price": 154100
+        },
+        {
+          "date": "2026-11-20",
+          "price": 149400
+        }
+      ]
+    }
+  ]
+}

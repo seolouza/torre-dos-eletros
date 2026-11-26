@@ -26,7 +26,8 @@ export function readVariant(item, source, productUrl, at) {
   const id = [sku, source.sellerId, voltage.replace(/[^a-z0-9]+/gi, "").toLowerCase()].join("-");
   const url = new URL(productUrl);
   url.searchParams.set("skuId", sku);
-  return { id, sku, voltage, sellerId: source.sellerId, seller: String(seller.sellerName || source.name),
+  const gtin = /^(?:\d{8}|\d{12,14})$/.test(item.ean || "") ? String(item.ean) : null;
+  return { id, sku, voltage, gtin, sellerId: source.sellerId, seller: String(seller.sellerName || source.name),
     url: url.href, point: { at, price, ...(list !== null && list > price ? { list } : {}) } };
 }
 

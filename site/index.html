@@ -42,7 +42,7 @@
     </section>
     <section class="catalog" aria-labelledby="catalog-title">
       <div class="catalog-heading">
-        <div><h2 id="catalog-title">Produtos no radar</h2><p id="catalog-note">Preços consultados diretamente nas lojas.</p></div>
+        <div><h2 id="catalog-title">Produtos no radar</h2><p id="catalog-note">Ofertas de lojas e comparadores brasileiros.</p></div>
         <div class="sort-field"><i data-icon="sort"></i><select id="sort" aria-label="Ordenar produtos"><option value="relevance">Relevância</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome (A–Z)</option></select><i data-icon="chevron"></i></div>
       </div>
       <div class="filters" aria-label="Filtros de produtos">
@@ -50,6 +50,7 @@
         <div class="select-field field"><select id="category" aria-label="Categoria"><option value="">Categoria</option></select><i data-icon="chevron"></i></div>
         <div class="select-field field"><select id="brand" aria-label="Marca"><option value="">Marca</option></select><i data-icon="chevron"></i></div>
         <div class="select-field field"><select id="voltage" aria-label="Voltagem"><option value="">Voltagem</option></select><i data-icon="chevron"></i></div>
+        <div class="select-field field"><select id="store" aria-label="Loja"><option value="">Loja</option></select><i data-icon="chevron"></i></div>
         <div class="price-wrap">
           <button id="price-toggle" class="price-toggle field" type="button" aria-expanded="false" aria-controls="price-panel"><span>Preço</span><i data-icon="chevron"></i></button>
           <form id="price-panel" class="price-panel" hidden>
@@ -60,11 +61,13 @@
           </form>
         </div>
       </div>
+      <p id="data-status" role="status" hidden>Parte dos dados de varejo ou histórico está indisponível. <button id="data-retry" type="button" class="text-btn">Recarregar dados</button></p>
       <div class="catalog-toolbar">
         <div class="groups" role="group" aria-label="Classificação">
           <button class="tab active" data-group="all" aria-pressed="true"><i data-icon="grid"></i>Todos</button>
           <button class="tab" data-group="good" aria-pressed="false"><i data-icon="trend"></i>Oportunidades</button>
           <button class="tab" data-group="alert" aria-pressed="false"><i data-icon="shield"></i>Em alerta</button>
+          <button class="tab" data-group="history" aria-pressed="false"><i data-icon="chart"></i>Com histórico anterior</button>
         </div>
         <div class="results-tools"><button type="button" id="reset-filters" class="text-btn" hidden>Limpar filtros</button><span id="results-count"></span></div>
       </div>
@@ -76,11 +79,12 @@
     </section>
   </main>
   <footer class="footer"><div class="wrap footer-inner"><span class="footer-brand"><img src="./assets/torre.svg" width="23" height="23" alt=""> Torre dos Eletros</span><span id="last-update"></span><a href="https://github.com/seolouza/torre-dos-eletros" target="_blank" rel="noopener">Código e dados</a></div></footer>
-  <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-inner"><button class="icon-btn dialog-close" aria-label="Fechar histórico" data-close="detail"><i data-icon="close"></i></button><div id="detail-content"></div></div></dialog>
-  <dialog id="method" aria-labelledby="method-title"><div class="dialog-inner">
+  <dialog id="detail" aria-labelledby="detail-title"><button class="icon-btn dialog-close" aria-label="Fechar histórico" data-close="detail"><i data-icon="close"></i></button><div class="dialog-inner"><div id="detail-content"></div></div></dialog>
+  <dialog id="method" aria-labelledby="method-title">
     <button class="icon-btn dialog-close" aria-label="Fechar explicação" data-close="method"><i data-icon="close"></i></button>
+    <div class="dialog-inner">
     <div class="dialog-symbol"><i data-icon="radar"></i></div><h2 id="method-title">Como funciona o radar</h2>
-    <p class="dialog-lead">Cada ponto do gráfico corresponde a uma consulta à loja, com data, preço e voltagem.</p>
+    <p class="dialog-lead">Veja o preço de cada loja, compare voltagens e consulte os registros que sustentam cada gráfico.</p>
     <h3>Como comparamos</h3>
     <p>Para cada SKU da mesma loja e vendedor, calculamos a mediana dos preços de cada dia. A referência é a mediana desses valores nos 30 dias anteriores, com pelo menos sete dias distintos. O dia atual fica fora da conta.</p>
     <ul class="legend-list">
@@ -89,7 +93,9 @@
       <li><span class="signal regular">Em observação</span><span>O histórico ainda está se formando. Após sete dias anteriores com preço, o radar também distingue preços habituais e valores 8% ou mais acima da referência.</span></li>
     </ul>
     <h3>Fontes monitoradas</h3><ul id="source-list" class="source-list"></ul>
-    <p>Registramos o preço de venda público em reais, antes de frete e cupons. O estoque e o preço no checkout podem variar com o CEP e a forma de pagamento. Falhas de consulta deixam lacunas no gráfico. Todos os horários são de Brasília.</p>
+    <p>Nas lojas de fábrica e na Fast Shop, o radar consulta o catálogo da própria loja. Para Amazon Brasil e Magalu, mostra o valor publicado pelo comparador identificado na oferta. A consulta ao comparador e a última mudança de preço podem ter datas diferentes.</p>
+    <h3>De onde vem o histórico anterior?</h3><p>Importamos leituras e promoções com data publicada para o mesmo modelo. Para classificar uma oferta com menos de sete dias de coletas próprias, aceitamos uma série diária de preço anunciado que corresponda à loja, ao vendedor, à voltagem e ao código de barras. O detalhe traz a fonte e a referência usada. O alerta de alta seguida de queda exige horários registrados pela Torre.</p>
+    <p>Os preços estão em reais. Estoque, frete, cupons e pagamento podem mudar o total no checkout. Os horários exibidos são de Brasília.</p>
     <p class="method-foot">Os favoritos ficam salvos neste navegador. <a href="https://github.com/seolouza/torre-dos-eletros" target="_blank" rel="noopener">Consultar código e dados</a></p>
   </div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

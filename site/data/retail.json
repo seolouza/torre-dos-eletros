@@ -1,0 +1,534 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "amazon",
+      "name": "Amazon Brasil",
+      "url": "https://www.amazon.com.br",
+      "method": "Cupoom e RedeAchados",
+      "collected": 2,
+      "expected": 2,
+      "checkedAt": "2026-11-26T22:25:04.833Z",
+      "status": "ok"
+    },
+    {
+      "id": "magalu",
+      "name": "Magalu",
+      "url": "https://www.magazineluiza.com.br",
+      "method": "Catálogo parceiro Jota Agora",
+      "collected": 5,
+      "expected": 5,
+      "checkedAt": "2026-11-26T22:25:05.560Z",
+      "status": "ok"
+    },
+    {
+      "id": "fastshop",
+      "name": "Fast Shop",
+      "url": "https://site.fastshop.com.br",
+      "method": "Catálogo da loja",
+      "collected": 6,
+      "expected": 6,
+      "checkedAt": "2026-11-26T22:25:08.154Z",
+      "status": "ok"
+    }
+  ],
+  "offers": [
+    {
+      "storeId": "amazon",
+      "productId": "consul-1519",
+      "model": "CFS5VAR",
+      "sku": "B07FTNP6GV",
+      "voltage": "Bivolt",
+      "sellerId": "nao-identificado",
+      "seller": "Vendedor não informado",
+      "url": "https://www.amazon.com.br/dp/B07FTNP6GV",
+      "evidenceUrl": "https://redeachados.com.br/achado/fogao-consul-5-bocas-cor-inox-com-mesa-de-vidro-e-grade-de-ferro-fundido-cfs5var/",
+      "provider": "RedeAchados",
+      "basis": "advertised",
+      "payment": "Condição não informada",
+      "indirect": true,
+      "sourceDate": "2026-11-26",
+      "sourceLabel": "Fonte conferiu em 26/11/2026 às 08h29",
+      "id": "varejo-amazon-b07ftnp6gv-nao-identificado-advertised",
+      "store": "Amazon Brasil",
+      "check": "ok",
+      "checkedAt": "2026-11-26T22:25:04.832Z",
+      "price": 192800,
+      "list": null,
+      "observedAt": "2026-11-26T22:12:05.644Z",
+      "points": [
+        {
+          "at": "2026-11-26T22:12:05.644Z",
+          "price": 192800
+        }
+      ],
+      "analysis": {
+        "kind": "reference",
+        "days": 0
+      }
+    },
+    {
+      "storeId": "magalu",
+      "productId": "brastemp-20127872",
+      "model": "BRE66AK",
+      "sku": "241075300",
+      "voltage": "Bivolt",
+      "sellerId": "magazineluiza",
+      "seller": "Magalu",
+      "url": "https://www.magazineluiza.com.br/geladeira-refrigerador-brastemp-frost-free-inverse-inox-500l-bre66ak-bivolt/p/241075300/ed/refr/",
+      "evidenceUrl": "https://jotaagora.com.br/p/geladeira-refrigerador-brastemp-frost-free-inverse-inox-500l-bre66ak-y614f/",
+      "provider": "Jota Agora",
+      "basis": "pix",
+      "payment": "No Pix",
+      "indirect": true,
+      "sourceAt": "2026-11-26T15:37:58.000Z",
+      "id": "varejo-magalu-241075300-magazineluiza-pix",
+      "store": "Magalu",
+      "check": "ok",
+      "checkedAt": "2026-11-26T22:25:05.107Z",
+      "price": 424320,
+      "list": null,
+      "observedAt": "2026-11-26T22:12:05.992Z",
+      "points": [
+        {
+          "at": "2026-11-26T22:12:05.992Z",
+          "price": 424320
+        }
+      ],
+      "analysis": {
+        "kind": "reference",
+        "days": 0
+      }
+    },
+    {
+      "storeId": "magalu",
+      "productId": "consul-20127885",
+      "model": "CWN14AB",
+      "sku": "241352100",
+      "voltage": "110 V",
+      "sellerId": "magazineluiza",
+      "seller": "Magalu",
+      "url": "https://www.magazineluiza.com.br/lavadora-de-roupas-consul-14kg-cesto-inox-12-programas-branco-cwn14ab/p/241352100/ed/lava/",
+      "evidenceUrl": "https://jotaagora.com.br/p/lavadora-de-roupas-consul-14kg-cesto-inox-12-programas-branco-cwn14ab-m9t3m/",
+      "provider": "Jota Agora",
+      "basis": "pix",
+      "payment": "No Pix",
+      "indirect": true,
+      "sourceAt": "2026-11-17T03:38:14.000Z",
+      "id": "varejo-magalu-241352100-magazineluiza-pix",
+      "store": "Magalu",
+      "check": "ok",
+      "checkedAt": "2026-11-26T22:25:05.239Z",
+      "price": 199900,
+      "list": null,
+      "observedAt": "2026-11-26T22:12:06.115Z",
+      "points": [
+        {
+          "at": "2026-11-26T22:12:06.115Z",
+          "price": 199900
+        }
+      ],
+      "analysis": {
+        "kind": "reference",
+        "days": 0
+      }
+    },
+    {
+      "storeId": "magalu",
+      "productId": "consul-20127885",
+      "model": "CWN14AB",
+      "sku": "241352200",
+      "voltage": "220 V",
+      "sellerId": "magazineluiza",
+      "seller": "Magalu",
+      "url": "https://www.magazineluiza.com.br/lavadora-de-roupas-consul-14kg-cesto-inox-12-programas-branco-cwn14ab/p/241352200/ed/lava/",
+      "evidenceUrl": "https://jotaagora.com.br/p/lavadora-de-roupas-consul-14kg-cesto-inox-12-programas-branco-cwn14ab-nqxzp/",
+      "provider": "Jota Agora",
+      "basis": "pix",
+      "payment": "No Pix",
+      "indirect": true,
+      "sourceAt": "2026-11-12T21:37:28.000Z",
+      "id": "varejo-magalu-241352200-magazineluiza-pix",
+      "store": "Magalu",
+      "check": "ok",
+      "checkedAt": "2026-11-26T22:25:05.336Z",
+      "price": 199900,
+      "list": null,
+      "observedAt": "2026-11-26T22:12:06.253Z",
+      "points": [
+        {
+          "at": "2026-11-26T22:12:06.253Z",
+          "price": 199900
+        }
+      ],
+      "analysis": {
+        "kind": "reference",
+        "days": 0
+      }
+    },
+    {
+      "storeId": "magalu",
+      "productId": "electrolux-2012927",
+      "model": "EAF85",
+      "sku": "240428600",
+      "voltage": "127 V",
+      "part": "5311AABR101",
+      "sellerId": "magazineluiza",
+      "seller": "Magalu",
+      "url": "https://www.magazineluiza.com.br/air-fryer-electrolux-rita-lobo-eaf85-grafite-12l-5311aabr101/p/240428600/ep/efso/",
+      "evidenceUrl": "https://jotaagora.com.br/p/air-fryer-electrolux-rita-lobo-eaf85-grafite-12l-5311aabr101-1mcyx/",
+      "provider": "Jota Agora",
+      "basis": "pix",
+      "payment": "No Pix",
+      "indirect": true,
+      "sourceAt": "2026-11-26T15:37:58.000Z",
+      "id": "varejo-magalu-240428600-magazineluiza-pix",
+      "store": "Magalu",
+      "check": "ok",
+      "checkedAt": "2026-11-26T22:25:05.445Z",
+      "price": 49990,
+      "list": null,
+      "observedAt": "2026-11-26T22:12:06.380Z",
+      "points": [
+        {
+          "at": "2026-11-26T22:12:06.380Z",
+          "price": 49990
+        }
+      ],
+      "analysis": {
+        "kind": "reference",
+        "days": 0
+      }
+    },
+    {
+      "storeId": "magalu",
+      "productId": "electrolux-2012927",
+      "model": "EAF85",
+      "sku": "240428700",
+      "voltage": "220 V",
+      "part": "5311AABR201",
+      "sellerId": "magazineluiza",
+      "seller": "Magalu",
+      "url": "https://www.magazineluiza.com.br/air-fryer-electrolux-rita-lobo-eaf85-grafite-12l-5311aabr201/p/240428700/ep/efso/",
+      "evidenceUrl": "https://jotaagora.com.br/p/air-fryer-electrolux-rita-lobo-eaf85-grafite-12l-5311aabr201-1ay45/",
+      "provider": "Jota Agora",
+      "basis": "pix",
+      "payment": "No Pix",
+      "indirect": true,
+      "sourceAt": "2026-11-17T21:37:41.000Z",
+      "id": "varejo-magalu-240428700-magazineluiza-pix",
+      "store": "Magalu",
+      "check": "ok",
+      "checkedAt": "2026-11-26T22:25:05.560Z",
+      "price": 54900,
+      "list": null,
+      "observedAt": "2026-11-26T22:12:06.516Z",
+      "points": [
+        {
+          "at": "2026-11-26T22:12:06.516Z",
+          "price": 54900
+        }
+      ],
+      "analysis": {
+        "kind": "reference",
+        "days": 0
+      }
+    },
+    {
+      "storeId": "fastshop",
+      "productId": "brastemp-2016489",
+      "model": "BYO4EBR",
+      "catalogId": "9495",
+      "sku": "12548",
+      "voltage": "Bivolt",
+      "gtin": "7891129530331",
+      "sellerId": "1",
+      "seller": "Fast Shop",
+      "provider": "Fast Shop",
+      "evidenceUrl": "https://site.fastshop.com.br/api/catalog_system/pub/products/search?fq=productId%3A9495&_from=0&_to=0",
+      "basis": "sale",
+      "payment": "Preço anunciado",
+      "url": "https://site.fastshop.com.br/fogao-brastemp-4-bocas-de-embutir-inox-com-dupla-chama-e-grades-individuais-byo4ebr-brbyo4ebruna_prd/p?skuId=12548",
+      "id": "varejo-fastshop-12548-1-sale",
+      "store": "Fast Shop",
+      "check": "ok",
+      "checkedAt": "2026-11-26T22:25:06.200Z",
+      "price": 183936,
+      "list": 238900,
+      "observedAt": "2026-11-26T22:25:06.200Z",
+      "points": [
+        {
+          "at": "2026-11-26T22:12:07.307Z",
+          "price": 183936,
+          "list": 238900
+        },
+        {
+          "at": "2026-11-26T22:15:36.421Z",
+          "price": 183936,
+          "list": 238900
+        },
+        {
+          "at": "2026-11-26T22:25:06.200Z",
+          "price": 183936,
+          "list": 238900
+        }
+      ],
+      "analysis": {
+        "kind": "learning",
+        "days": 0
+      }
+    },
+    {
+      "storeId": "fastshop",
+      "productId": "brastemp-20101459",
+      "model": "BLF61AR",
+      "catalogId": "71973",
+      "sku": "75574",
+      "voltage": "110 V",
+      "gtin": "7891129582026",
+      "sellerId": "1",
+      "seller": "Fast Shop",
+      "provider": "Fast Shop",
+      "evidenceUrl": "https://site.fastshop.com.br/api/catalog_system/pub/products/search?fq=productId%3A71973&_from=0&_to=0",
+      "basis": "sale",
+      "payment": "Preço anunciado",
+      "url": "https://site.fastshop.com.br/lava-loucas-brastemp-com-smart-sensor-inox-com-15-servicos--05-programas-de-lavagem---blf61ar-brblf61ar_prd/p?skuId=75574",
+      "id": "varejo-fastshop-75574-1-sale",
+      "store": "Fast Shop",
+      "check": "ok",
+      "checkedAt": "2026-11-26T22:25:07.451Z",
+      "price": 372234,
+      "list": 498900,
+      "observedAt": "2026-11-26T22:25:07.451Z",
+      "points": [
+        {
+          "at": "2026-11-26T22:12:07.876Z",
+          "price": 372234,
+          "list": 498900
+        },
+        {
+          "at": "2026-11-26T22:15:37.576Z",
+          "price": 372234,
+          "list": 498900
+        },
+        {
+          "at": "2026-11-26T22:25:07.451Z",
+          "price": 372234,
+          "list": 498900
+        }
+      ],
+      "analysis": {
+        "kind": "learning",
+        "days": 0
+      }
+    },
+    {
+      "storeId": "fastshop",
+      "productId": "brastemp-20101459",
+      "model": "BLF61AR",
+      "catalogId": "71973",
+      "sku": "75575",
+      "voltage": "220 V",
+      "gtin": "7891129582071",
+      "sellerId": "1",
+      "seller": "Fast Shop",
+      "provider": "Fast Shop",
+      "evidenceUrl": "https://site.fastshop.com.br/api/catalog_system/pub/products/search?fq=productId%3A71973&_from=0&_to=0",
+      "basis": "sale",
+      "payment": "Preço anunciado",
+      "url": "https://site.fastshop.com.br/lava-loucas-brastemp-com-smart-sensor-inox-com-15-servicos--05-programas-de-lavagem---blf61ar-brblf61ar_prd/p?skuId=75575",
+      "id": "varejo-fastshop-75575-1-sale",
+      "store": "Fast Shop",
+      "check": "ok",
+      "checkedAt": "2026-11-26T22:25:07.451Z",
+      "price": 372234,
+      "list": 498900,
+      "observedAt": "2026-11-26T22:25:07.451Z",
+      "points": [
+        {
+          "at": "2026-11-26T22:12:07.877Z",
+          "price": 372234,
+          "list": 498900
+        },
+        {
+          "at": "2026-11-26T22:15:37.576Z",
+          "price": 372234,
+          "list": 498900
+        },
+        {
+          "at": "2026-11-26T22:25:07.451Z",
+          "price": 372234,
+          "list": 498900
+        }
+      ],
+      "analysis": {
+        "kind": "learning",
+        "days": 0
+      }
+    },
+    {
+      "storeId": "fastshop",
+      "productId": "electrolux-2011267",
+      "model": "EAF180",
+      "catalogId": "90525",
+      "sku": "94938",
+      "voltage": "110 V",
+      "gtin": "7909569478103",
+      "sellerId": "1",
+      "seller": "Fast Shop",
+      "provider": "Fast Shop",
+      "evidenceUrl": "https://site.fastshop.com.br/api/catalog_system/pub/products/search?fq=productId%3A90525&_from=0&_to=0",
+      "basis": "sale",
+      "payment": "Preço anunciado",
+      "url": "https://site.fastshop.com.br/air-fryer%C2%A0electrolux-por-rita-lobo-7l%C2%A0experience-eaf180%E2%80%8B-exeaf180pto_prd/p?skuId=94938",
+      "id": "varejo-fastshop-94938-1-sale",
+      "store": "Fast Shop",
+      "check": "ok",
+      "checkedAt": "2026-11-26T22:25:08.153Z",
+      "price": 72234,
+      "list": 157395,
+      "observedAt": "2026-11-26T22:25:08.153Z",
+      "points": [
+        {
+          "at": "2026-11-26T22:12:08.437Z",
+          "price": 72234,
+          "list": 157395
+        },
+        {
+          "at": "2026-11-26T22:15:37.788Z",
+          "price": 72234,
+          "list": 157395
+        },
+        {
+          "at": "2026-11-26T22:25:08.153Z",
+          "price": 72234,
+          "list": 157395
+        }
+      ],
+      "analysis": {
+        "kind": "learning",
+        "days": 0
+      }
+    },
+    {
+      "storeId": "fastshop",
+      "productId": "electrolux-2011267",
+      "model": "EAF180",
+      "catalogId": "90525",
+      "sku": "94939",
+      "voltage": "220 V",
+      "gtin": "7909569478110",
+      "sellerId": "1",
+      "seller": "Fast Shop",
+      "provider": "Fast Shop",
+      "evidenceUrl": "https://site.fastshop.com.br/api/catalog_system/pub/products/search?fq=productId%3A90525&_from=0&_to=0",
+      "basis": "sale",
+      "payment": "Preço anunciado",
+      "url": "https://site.fastshop.com.br/air-fryer%C2%A0electrolux-por-rita-lobo-7l%C2%A0experience-eaf180%E2%80%8B-exeaf180pto_prd/p?skuId=94939",
+      "id": "varejo-fastshop-94939-1-sale",
+      "store": "Fast Shop",
+      "check": "ok",
+      "checkedAt": "2026-11-26T22:25:08.154Z",
+      "price": 72234,
+      "list": 156345,
+      "observedAt": "2026-11-26T22:25:08.153Z",
+      "points": [
+        {
+          "at": "2026-11-26T22:12:08.437Z",
+          "price": 72234,
+          "list": 156345
+        },
+        {
+          "at": "2026-11-26T22:15:37.788Z",
+          "price": 72234,
+          "list": 156345
+        },
+        {
+          "at": "2026-11-26T22:25:08.153Z",
+          "price": 72234,
+          "list": 156345
+        }
+      ],
+      "analysis": {
+        "kind": "learning",
+        "days": 0
+      }
+    },
+    {
+      "storeId": "amazon",
+      "productId": "brastemp-2016489",
+      "model": "BYO4EBR",
+      "sku": "B0BVS63S7X",
+      "voltage": "Bivolt",
+      "sellerId": "brastemp-oficial",
+      "seller": "Brastemp Oficial",
+      "url": "https://www.amazon.com.br/dp/B0BVS63S7X",
+      "evidenceUrl": "https://cupoom.com.br/fogoes/fogao-brastemp-byo4eb",
+      "provider": "Cupoom",
+      "basis": "advertised",
+      "payment": "Condição não informada",
+      "indirect": true,
+      "sourceLabel": "A fonte informa 14:11 (Brasília), sem indicar o dia",
+      "id": "varejo-amazon-b0bvs63s7x-brastemp-oficial-advertised",
+      "store": "Amazon Brasil",
+      "check": "ok",
+      "checkedAt": "2026-11-26T22:25:04.174Z",
+      "price": 162900,
+      "list": null,
+      "observedAt": "2026-11-26T22:25:04.139Z",
+      "points": [
+        {
+          "at": "2026-11-26T22:15:34.163Z",
+          "price": 162900
+        },
+        {
+          "at": "2026-11-26T22:25:04.139Z",
+          "price": 162900
+        }
+      ],
+      "analysis": {
+        "kind": "reference",
+        "days": 0
+      }
+    },
+    {
+      "storeId": "fastshop",
+      "productId": "brastemp-2003590",
+      "model": "BYS5PCR",
+      "catalogId": "9506",
+      "sku": "12551",
+      "voltage": "Bivolt",
+      "gtin": "7891129264625",
+      "sellerId": "1",
+      "seller": "Fast Shop",
+      "provider": "Fast Shop",
+      "evidenceUrl": "https://site.fastshop.com.br/api/catalog_system/pub/products/search?fq=productId%3A9506&_from=0&_to=0",
+      "basis": "sale",
+      "payment": "Preço anunciado",
+      "url": "https://site.fastshop.com.br/fogao-brastemp-5-bocas-de-embutir-inox-com-turbo-chama-e-touch-timer-bys5pcr-brbys5pcr_prd/p?skuId=12551",
+      "id": "varejo-fastshop-12551-1-sale",
+      "store": "Fast Shop",
+      "check": "ok",
+      "checkedAt": "2026-11-26T22:25:06.763Z",
+      "price": 303085,
+      "list": 417900,
+      "observedAt": "2026-11-26T22:25:06.763Z",
+      "points": [
+        {
+          "at": "2026-11-26T22:15:36.897Z",
+          "price": 303085,
+          "list": 417900
+        },
+        {
+          "at": "2026-11-26T22:25:06.763Z",
+          "price": 303085,
+          "list": 417900
+        }
+      ],
+      "analysis": {
+        "kind": "learning",
+        "days": 0
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-26T21:11:31.671Z",
+  "generatedAt": "2026-11-26T22:25:03.364Z",
   "currency": "BRL",
   "unit": "centavos",
   "sources": [
@@ -8,16 +8,16 @@
       "id": "brastemp",
       "name": "Brastemp",
       "url": "https://www.brastemp.com.br",
-      "checkedAt": "2026-11-26T21:11:30.530Z",
+      "checkedAt": "2026-11-26T22:25:00.343Z",
       "status": "ok",
-      "collected": 8,
-      "expected": 8
+      "collected": 12,
+      "expected": 12
     },
     {
       "id": "consul",
       "name": "Consul",
       "url": "https://www.consul.com.br",
-      "checkedAt": "2026-11-26T21:11:30.978Z",
+      "checkedAt": "2026-11-26T22:25:01.505Z",
       "status": "ok",
       "collected": 8,
       "expected": 8
@@ -26,16 +26,16 @@
       "id": "electrolux",
       "name": "Electrolux",
       "url": "https://loja.electrolux.com.br",
-      "checkedAt": "2026-11-26T21:11:31.342Z",
+      "checkedAt": "2026-11-26T22:25:02.200Z",
       "status": "ok",
-      "collected": 4,
-      "expected": 4
+      "collected": 10,
+      "expected": 10
     },
     {
       "id": "panasonic",
       "name": "Panasonic",
       "url": "https://loja.panasonic.com.br",
-      "checkedAt": "2026-11-26T21:11:31.671Z",
+      "checkedAt": "2026-11-26T22:25:03.363Z",
       "status": "ok",
       "collected": 4,
       "expected": 4
@@ -43,9 +43,45 @@
   ],
   "products": [
     {
+      "id": "brastemp-2016489",
+      "productId": "2016489",
+      "order": 0,
+      "name": "Fogão de Embutir Inox 4 bocas Dupla Chama BYO4EBR",
+      "sourceName": "Fogão Brastemp 4 Bocas de Embutir cor Inox com Dupla Chama e Grades Individuais - BYO4EBR",
+      "brand": "Brastemp",
+      "category": "Fogões de embutir",
+      "source": "brastemp",
+      "store": "Brastemp",
+      "url": "https://www.brastemp.com.br/fogao-brastemp-4-bocas-de-embutir-inox-com-dupla-chama-e-grades-individuais-byo4ebr/p",
+      "variants": [
+        {
+          "id": "326030998-1-bivolt",
+          "sku": "326030998",
+          "voltage": "Bivolt",
+          "gtin": "7891129530331",
+          "sellerId": "1",
+          "seller": "Brastemp",
+          "url": "https://www.brastemp.com.br/fogao-brastemp-4-bocas-de-embutir-inox-com-dupla-chama-e-grades-individuais-byo4ebr/p?skuId=326030998",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:00.321Z",
+          "price": 168300,
+          "list": 297100,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        }
+      ],
+      "api": "https://www.brastemp.com.br/api/catalog_system/pub/products/search?fq=productId%3A2016489&_from=0&_to=0",
+      "image": {
+        "source": "https://brastemp.vteximg.com.br/arquivos/ids/302946-480-480/01_Fogao_BYO4EBR_Frontal.jpg?v=639299281385800000",
+        "local": "assets/produtos/brastemp-2016489.jpg"
+      }
+    },
+    {
       "id": "brastemp-20127872",
       "productId": "20127872",
-      "order": 0,
+      "order": 1,
       "name": "Geladeira Inverse Frost Free 500 L BRE66AK",
       "sourceName": "Geladeira Inteligente B= Smart Brastemp Frost Free Inverse 500 Litros cor Inox - BRE66AK",
       "brand": "Brastemp",
@@ -58,11 +94,12 @@
           "id": "326199091-1-bivolt",
           "sku": "326199091",
           "voltage": "Bivolt",
+          "gtin": "7891129594487",
           "sellerId": "1",
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/geladeira-inteligente-b--smart-brastemp-frost-free-inverse-500-litros-cor-inox-bre66ak/p?skuId=326199091",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.506Z",
+          "observedAt": "2026-11-26T22:25:00.321Z",
           "price": 429900,
           "list": 619800,
           "analysis": {
@@ -80,7 +117,7 @@
     {
       "id": "consul-20127885",
       "productId": "20127885",
-      "order": 1,
+      "order": 2,
       "name": "Lavadora 14 kg com Modo Eco CWN14AB",
       "sourceName": "Máquina de Lavar 14kg Branca Consul com Modo Eco - CWN14AB",
       "brand": "Consul",
@@ -93,11 +130,12 @@
           "id": "326199114-1-110v",
           "sku": "326199114",
           "voltage": "110 V",
+          "gtin": "7891129600966",
           "sellerId": "1",
           "seller": "Consul",
           "url": "https://www.consul.com.br/maquina-de-lavar-14kg-branca-consul-com-modo-eco-cwn14ab/p?skuId=326199114",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.972Z",
+          "observedAt": "2026-11-26T22:25:01.494Z",
           "price": 180300,
           "list": 270800,
           "analysis": {
@@ -109,11 +147,12 @@
           "id": "326199115-1-220v",
           "sku": "326199115",
           "voltage": "220 V",
+          "gtin": "7891129600973",
           "sellerId": "1",
           "seller": "Consul",
           "url": "https://www.consul.com.br/maquina-de-lavar-14kg-branca-consul-com-modo-eco-cwn14ab/p?skuId=326199115",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.972Z",
+          "observedAt": "2026-11-26T22:25:01.494Z",
           "price": 180300,
           "list": 270800,
           "analysis": {
@@ -131,7 +170,7 @@
     {
       "id": "electrolux-2012927",
       "productId": "2012927",
-      "order": 2,
+      "order": 3,
       "name": "Air Fryer Oven Rita Lobo 12 L EAF85",
       "sourceName": "Air Fryer Oven Electrolux por Rita Lobo 12L Digital Grafite Experience 1700W (EAF85)",
       "brand": "Electrolux",
@@ -144,11 +183,12 @@
           "id": "310130036-1-127v",
           "sku": "310130036",
           "voltage": "127 V",
+          "gtin": "7909569504192",
           "sellerId": "1",
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-oven-5-em-1-electrolux-por-rita-lobo-12l-experience--eaf85-/p?skuId=310130036",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.338Z",
+          "observedAt": "2026-11-26T22:25:02.185Z",
           "price": 52990,
           "list": 57990,
           "analysis": {
@@ -160,11 +200,12 @@
           "id": "310130037-1-220v",
           "sku": "310130037",
           "voltage": "220 V",
+          "gtin": "7909569504208",
           "sellerId": "1",
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-oven-5-em-1-electrolux-por-rita-lobo-12l-experience--eaf85-/p?skuId=310130037",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.338Z",
+          "observedAt": "2026-11-26T22:25:02.185Z",
           "price": 52990,
           "list": 57990,
           "analysis": {
@@ -182,7 +223,7 @@
     {
       "id": "panasonic-45222",
       "productId": "45222",
-      "order": 3,
+      "order": 4,
       "name": "Micro-ondas Ideal+ Black Glass 34 L ST66",
       "sourceName": "Micro-ondas Ideal+ Panasonic ST66 Dupla Refeição 34L Black Glass - NN-ST66NBRU",
       "brand": "Panasonic",
@@ -195,11 +236,12 @@
           "id": "397977-1-127v",
           "sku": "397977",
           "voltage": "127 V",
+          "gtin": "7896067222560",
           "sellerId": "1",
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-st66-black-glass-nn-st66nbru/p?skuId=397977",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.668Z",
+          "observedAt": "2026-11-26T22:25:03.358Z",
           "price": 69900,
           "list": 94900,
           "analysis": {
@@ -211,11 +253,12 @@
           "id": "397978-1-220v",
           "sku": "397978",
           "voltage": "220 V",
+          "gtin": "7896067222577",
           "sellerId": "1",
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-st66-black-glass-nn-st66nbru/p?skuId=397978",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.668Z",
+          "observedAt": "2026-11-26T22:25:03.358Z",
           "price": 69900,
           "list": 94900,
           "analysis": {
@@ -233,7 +276,7 @@
     {
       "id": "consul-1519",
       "productId": "1519",
-      "order": 4,
+      "order": 5,
       "name": "Fogão 5 bocas Inox com Mesa de Vidro CFS5VAR",
       "sourceName": "Fogão Consul 5 Bocas cor Inox com Mesa de Vidro e Grade de Ferro Fundido - CFS5VAR",
       "brand": "Consul",
@@ -246,11 +289,12 @@
           "id": "1882-1-bivolt",
           "sku": "1882",
           "voltage": "Bivolt",
+          "gtin": "7891129249608",
           "sellerId": "1",
           "seller": "Consul",
           "url": "https://www.consul.com.br/fogao-piso-consul-5-bocas-mesa-de-vidro-cfs5var/p?skuId=1882",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.972Z",
+          "observedAt": "2026-11-26T22:25:01.494Z",
           "price": 182500,
           "list": 245800,
           "analysis": {
@@ -266,9 +310,62 @@
       }
     },
     {
+      "id": "electrolux-2011327",
+      "productId": "2011327",
+      "order": 6,
+      "name": "Fogão de Embutir 5 bocas com Grill e Mesa de Vidro FE5EB",
+      "sourceName": "Fogão de Embutir 5 bocas Electrolux Preto Experience com  Mesa de Vidro, Grill e PerfectCook360 (FE5EB)",
+      "brand": "Electrolux",
+      "category": "Fogões de embutir",
+      "source": "electrolux",
+      "store": "Electrolux",
+      "url": "https://loja.electrolux.com.br/fogao-de-embutir-5-bocas-electrolux-preto-experience-mesa-vidro--grill-e-perfectcook360--fe5eb-/p",
+      "variants": [
+        {
+          "id": "310128294-1-220v",
+          "sku": "310128294",
+          "voltage": "220 V",
+          "gtin": "7909569490563",
+          "sellerId": "1",
+          "seller": "Electrolux",
+          "url": "https://loja.electrolux.com.br/fogao-de-embutir-5-bocas-electrolux-preto-experience-mesa-vidro--grill-e-perfectcook360--fe5eb-/p?skuId=310128294",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:02.185Z",
+          "price": 329900,
+          "list": 349900,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        },
+        {
+          "id": "310128295-1-127v",
+          "sku": "310128295",
+          "voltage": "127 V",
+          "gtin": "7909569490587",
+          "sellerId": "1",
+          "seller": "Electrolux",
+          "url": "https://loja.electrolux.com.br/fogao-de-embutir-5-bocas-electrolux-preto-experience-mesa-vidro--grill-e-perfectcook360--fe5eb-/p?skuId=310128295",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:02.185Z",
+          "price": 329900,
+          "list": 349900,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        }
+      ],
+      "api": "https://loja.electrolux.com.br/api/catalog_system/pub/products/search?fq=productId%3A2011327&_from=0&_to=0",
+      "image": {
+        "source": "https://electrolux.vteximg.com.br/arquivos/ids/295957-480-480/Cooker_FE5EB_Front_Electrolux_Portuguese-1000x1000.raw.jpg?v=639229254730770000",
+        "local": "assets/produtos/electrolux-2011327.jpg"
+      }
+    },
+    {
       "id": "brastemp-20101459",
       "productId": "20101459",
-      "order": 5,
+      "order": 7,
       "name": "Lava-louças Smart Sensor 15 serviços BLF61AR",
       "sourceName": "Lava-louças 15 Serviços Brastemp cor Inox com Smart Sensor - BLF61AR",
       "brand": "Brastemp",
@@ -281,11 +378,12 @@
           "id": "326126034-1-110v",
           "sku": "326126034",
           "voltage": "110 V",
+          "gtin": "7891129582026",
           "sellerId": "1",
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/lava-loucas-15-servicos-inox-smart-sensor-blf61ar/p?skuId=326126034",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.506Z",
+          "observedAt": "2026-11-26T22:25:00.321Z",
           "price": 332900,
           "list": 512800,
           "analysis": {
@@ -297,15 +395,16 @@
           "id": "326126035-1-220v",
           "sku": "326126035",
           "voltage": "220 V",
+          "gtin": "7891129582071",
           "sellerId": "1",
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/lava-loucas-15-servicos-inox-smart-sensor-blf61ar/p?skuId=326126035",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.506Z",
-          "price": null,
-          "list": null,
+          "observedAt": "2026-11-26T22:25:00.321Z",
+          "price": 332900,
+          "list": 512800,
           "analysis": {
-            "kind": "unavailable",
+            "kind": "learning",
             "days": 0
           }
         }
@@ -319,7 +418,7 @@
     {
       "id": "brastemp-934",
       "productId": "934",
-      "order": 6,
+      "order": 8,
       "name": "Cooktop Gourmand Inox 5 bocas BDK75DR",
       "sourceName": "Cooktop 5 Bocas Brastemp Gourmand cor Inox com Duplachama e Trempe com Ferro Fundido - BDK75DR",
       "brand": "Brastemp",
@@ -332,11 +431,12 @@
           "id": "326031145-1-220v",
           "sku": "326031145",
           "voltage": "220 V",
+          "gtin": "7891129233508",
           "sellerId": "1",
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/cooktop-a-gas-brastemp-gourmand-5-bocas-bdk75dr/p?skuId=326031145",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.506Z",
+          "observedAt": "2026-11-26T22:25:00.321Z",
           "price": 173600,
           "list": 313800,
           "analysis": {
@@ -354,7 +454,7 @@
     {
       "id": "consul-20112455",
       "productId": "20112455",
-      "order": 7,
+      "order": 9,
       "name": "Forno de Embutir Elétrico 84 L COB84BE",
       "sourceName": "Forno de Embutir Elétrico Consul 84 Litros Preto com Timer Autodesligamento e Grill - COB84BE",
       "brand": "Consul",
@@ -367,11 +467,12 @@
           "id": "326183314-1-110v",
           "sku": "326183314",
           "voltage": "110 V",
+          "gtin": "7891129587137",
           "sellerId": "1",
           "seller": "Consul",
           "url": "https://www.consul.com.br/forno-de-embutir-eletrico-consul-84l-preto-com-timer-autodesligamento-e-grill---cob84be/p?skuId=326183314",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.972Z",
+          "observedAt": "2026-11-26T22:25:01.494Z",
           "price": 160900,
           "list": 193600,
           "analysis": {
@@ -383,11 +484,12 @@
           "id": "326183315-1-220v",
           "sku": "326183315",
           "voltage": "220 V",
+          "gtin": "7891129587120",
           "sellerId": "1",
           "seller": "Consul",
           "url": "https://www.consul.com.br/forno-de-embutir-eletrico-consul-84l-preto-com-timer-autodesligamento-e-grill---cob84be/p?skuId=326183315",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.972Z",
+          "observedAt": "2026-11-26T22:25:01.494Z",
           "price": 170000,
           "list": 193600,
           "analysis": {
@@ -403,9 +505,151 @@
       }
     },
     {
+      "id": "electrolux-2006118",
+      "productId": "2006118",
+      "order": 10,
+      "name": "Secadora de Roupas de Parede e Piso 11 kg SVB11",
+      "sourceName": "Secadora de roupas de parede e piso Electrolux 11Kg Branca Premium Care com Timer Control (SVB11)",
+      "brand": "Electrolux",
+      "category": "Secadoras",
+      "source": "electrolux",
+      "store": "Electrolux",
+      "url": "https://loja.electrolux.com.br/secadora-de-roupas-de-parede-e-piso-electrolux-11kg-branca-premium-care-com-timer-control--svb11-/p",
+      "variants": [
+        {
+          "id": "310122597-1-127v",
+          "sku": "310122597",
+          "voltage": "127 V",
+          "gtin": "7909569458228",
+          "sellerId": "1",
+          "seller": "Electrolux",
+          "url": "https://loja.electrolux.com.br/secadora-de-roupas-de-parede-e-piso-electrolux-11kg-branca-premium-care-com-timer-control--svb11-/p?skuId=310122597",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:02.185Z",
+          "price": 329900,
+          "list": null,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        },
+        {
+          "id": "310122647-1-220v",
+          "sku": "310122647",
+          "voltage": "220 V",
+          "gtin": "7909569458235",
+          "sellerId": "1",
+          "seller": "Electrolux",
+          "url": "https://loja.electrolux.com.br/secadora-de-roupas-de-parede-e-piso-electrolux-11kg-branca-premium-care-com-timer-control--svb11-/p?skuId=310122647",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:02.185Z",
+          "price": 329900,
+          "list": null,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        }
+      ],
+      "api": "https://loja.electrolux.com.br/api/catalog_system/pub/products/search?fq=productId%3A2006118&_from=0&_to=0",
+      "image": {
+        "source": "https://electrolux.vteximg.com.br/arquivos/ids/260273-480-480/Dryer_SVB11_Front_Electrolux_Portuguese-4500x4500.jpg?v=638874925190330000",
+        "local": "assets/produtos/electrolux-2006118.jpg"
+      }
+    },
+    {
+      "id": "electrolux-2011293",
+      "productId": "2011293",
+      "order": 11,
+      "name": "Depurador Retrátil Efficient 60 cm DE6RB",
+      "sourceName": "Depurador de Ar Electrolux 60cm Retrátil Preto Efficient com Luz de Led (DE6RB)",
+      "brand": "Electrolux",
+      "category": "Depuradores",
+      "source": "electrolux",
+      "store": "Electrolux",
+      "url": "https://loja.electrolux.com.br/depurador-de-ar-electrolux-60cm-retratil-preto-efficient-com-luz-de-led--de6rb-/p",
+      "variants": [
+        {
+          "id": "310128233-1-127v",
+          "sku": "310128233",
+          "voltage": "127 V",
+          "gtin": "7909569480298",
+          "sellerId": "1",
+          "seller": "Electrolux",
+          "url": "https://loja.electrolux.com.br/depurador-de-ar-electrolux-60cm-retratil-preto-efficient-com-luz-de-led--de6rb-/p?skuId=310128233",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:02.185Z",
+          "price": 94900,
+          "list": 96900,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        },
+        {
+          "id": "310128234-1-220v",
+          "sku": "310128234",
+          "voltage": "220 V",
+          "gtin": "7909569480304",
+          "sellerId": "1",
+          "seller": "Electrolux",
+          "url": "https://loja.electrolux.com.br/depurador-de-ar-electrolux-60cm-retratil-preto-efficient-com-luz-de-led--de6rb-/p?skuId=310128234",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:02.185Z",
+          "price": 94900,
+          "list": 96900,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        }
+      ],
+      "api": "https://loja.electrolux.com.br/api/catalog_system/pub/products/search?fq=productId%3A2011293&_from=0&_to=0",
+      "image": {
+        "source": "https://electrolux.vteximg.com.br/arquivos/ids/285180-480-480/7909569480298_1-1000x1000.jpg.jpg?v=638968438183900000",
+        "local": "assets/produtos/electrolux-2011293.jpg"
+      }
+    },
+    {
+      "id": "brastemp-2003590",
+      "productId": "2003590",
+      "order": 12,
+      "name": "Fogão de Embutir 5 bocas com Turbo Chama BYS5PCR",
+      "sourceName": "Fogão Brastemp 5 Bocas de Embutir cor Inox com Turbo Chama e Touch Timer - BYS5PCR",
+      "brand": "Brastemp",
+      "category": "Fogões de embutir",
+      "source": "brastemp",
+      "store": "Brastemp",
+      "url": "https://www.brastemp.com.br/fogao-brastemp-5-bocas-de-embutir-cor-inox-com-turbo-chama-e-touch-timer/p",
+      "variants": [
+        {
+          "id": "2004504-1-bivolt",
+          "sku": "2004504",
+          "voltage": "Bivolt",
+          "gtin": "7891129264625",
+          "sellerId": "1",
+          "seller": "Brastemp",
+          "url": "https://www.brastemp.com.br/fogao-brastemp-5-bocas-de-embutir-cor-inox-com-turbo-chama-e-touch-timer/p?skuId=2004504",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:00.321Z",
+          "price": 326800,
+          "list": 398200,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        }
+      ],
+      "api": "https://www.brastemp.com.br/api/catalog_system/pub/products/search?fq=productId%3A2003590&_from=0&_to=0",
+      "image": {
+        "source": "https://brastemp.vteximg.com.br/arquivos/ids/293768-480-480/01_Brastemp_Fogao_BYS5PCR_Imagem_Frontal_2.jpg?v=639228348359430000",
+        "local": "assets/produtos/brastemp-2003590.jpg"
+      }
+    },
+    {
       "id": "brastemp-20127851",
       "productId": "20127851",
-      "order": 8,
+      "order": 13,
       "name": "Geladeira Duplex Frost Free 385 L BRM46MK",
       "sourceName": "Geladeira Brastemp Frost Free 385 Litros Duplex cor Inox - BRM46MK",
       "brand": "Brastemp",
@@ -418,11 +662,12 @@
           "id": "326199062-1-110v",
           "sku": "326199062",
           "voltage": "110 V",
+          "gtin": "7891129598782",
           "sellerId": "1",
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/geladeira-brastemp-frost-free-inox-385l/p?skuId=326199062",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.506Z",
+          "observedAt": "2026-11-26T22:25:00.321Z",
           "price": 274900,
           "list": 339800,
           "analysis": {
@@ -434,11 +679,12 @@
           "id": "326199063-1-220v",
           "sku": "326199063",
           "voltage": "220 V",
+          "gtin": "7891129598799",
           "sellerId": "1",
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/geladeira-brastemp-frost-free-inox-385l/p?skuId=326199063",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.506Z",
+          "observedAt": "2026-11-26T22:25:00.321Z",
           "price": 274900,
           "list": 339800,
           "analysis": {
@@ -456,7 +702,7 @@
     {
       "id": "consul-20127961",
       "productId": "20127961",
-      "order": 9,
+      "order": 14,
       "name": "Lavadora com Dosagem Econômica 10 kg CWB10BB",
       "sourceName": "Máquina de Lavar Consul 10Kg Branca com Dosagem Econômica - CWB10BB",
       "brand": "Consul",
@@ -469,11 +715,12 @@
           "id": "326199270-1-110v",
           "sku": "326199270",
           "voltage": "110 V",
+          "gtin": "7891129615403",
           "sellerId": "1",
           "seller": "Consul",
           "url": "https://www.consul.com.br/maquina-de-lavar-consul-10-kg-branca-com-dosagem-economica/p?skuId=326199270",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.972Z",
+          "observedAt": "2026-11-26T22:25:01.494Z",
           "price": 156600,
           "list": 172800,
           "analysis": {
@@ -485,11 +732,12 @@
           "id": "326199271-1-220v",
           "sku": "326199271",
           "voltage": "220 V",
+          "gtin": "7891129615410",
           "sellerId": "1",
           "seller": "Consul",
           "url": "https://www.consul.com.br/maquina-de-lavar-consul-10-kg-branca-com-dosagem-economica/p?skuId=326199271",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.972Z",
+          "observedAt": "2026-11-26T22:25:01.494Z",
           "price": 156600,
           "list": 172800,
           "analysis": {
@@ -507,7 +755,7 @@
     {
       "id": "electrolux-2004032",
       "productId": "2004032",
-      "order": 10,
+      "order": 15,
       "name": "Air Fryer Oven Rita Lobo 12 L com Espeto EAF90",
       "sourceName": "Air Fryer Oven Electrolux Rita Lobo 12L Digital Grafite c/ Espeto e Grelhas Antiaderente (EAF90)",
       "brand": "Electrolux",
@@ -520,11 +768,12 @@
           "id": "310119819-1-220v",
           "sku": "310119819",
           "voltage": "220 V",
+          "gtin": "7896347195874",
           "sellerId": "1",
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-oven-electrolux-rita-lobo-12l-digital-grafite-c--espeto-e-grelhas-antiaderente--eaf90-/p?skuId=310119819",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.338Z",
+          "observedAt": "2026-11-26T22:25:02.185Z",
           "price": 74990,
           "list": 79990,
           "analysis": {
@@ -536,11 +785,12 @@
           "id": "310120388-1-127v",
           "sku": "310120388",
           "voltage": "127 V",
+          "gtin": "7896347195867",
           "sellerId": "1",
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-oven-electrolux-rita-lobo-12l-digital-grafite-c--espeto-e-grelhas-antiaderente--eaf90-/p?skuId=310120388",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.338Z",
+          "observedAt": "2026-11-26T22:25:02.185Z",
           "price": 74990,
           "list": 79990,
           "analysis": {
@@ -558,7 +808,7 @@
     {
       "id": "panasonic-45049",
       "productId": "45049",
-      "order": 11,
+      "order": 16,
       "name": "Micro-ondas Ideal+ Espelhado 27 L ST55",
       "sourceName": "Micro-ondas Ideal+ Panasonic ST55 Dupla Refeição    27 L Espelhado - NN-ST55LMRU",
       "brand": "Panasonic",
@@ -571,11 +821,12 @@
           "id": "45059-1-127v",
           "sku": "45059",
           "voltage": "127 V",
+          "gtin": "7896067222478",
           "sellerId": "1",
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-st55-espelhado-nn-st55lmru/p?skuId=45059",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.668Z",
+          "observedAt": "2026-11-26T22:25:03.358Z",
           "price": 59900,
           "list": 85900,
           "analysis": {
@@ -587,11 +838,12 @@
           "id": "45060-1-220v",
           "sku": "45060",
           "voltage": "220 V",
+          "gtin": "7896067222461",
           "sellerId": "1",
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-st55-espelhado-nn-st55lmru/p?skuId=45060",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.668Z",
+          "observedAt": "2026-11-26T22:25:03.358Z",
           "price": 59900,
           "list": 85900,
           "analysis": {
@@ -609,7 +861,7 @@
     {
       "id": "consul-1161",
       "productId": "1161",
-      "order": 12,
+      "order": 17,
       "name": "Fogão Inox 4 bocas com Mesa de Vidro CFO4VAR",
       "sourceName": "Fogão Consul 4 Bocas cor Inox com Mesa de Vidro e Grade de Ferro Fundido - CFO4VAR",
       "brand": "Consul",
@@ -622,12 +874,13 @@
           "id": "1486-1-bivolt",
           "sku": "1486",
           "voltage": "Bivolt",
+          "gtin": "7891129238466",
           "sellerId": "1",
           "seller": "Consul",
           "url": "https://www.consul.com.br/fogao-de-piso-consul-4-bocas-com-mesa-de-vidro-temperado-cfo4var/p?skuId=1486",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.972Z",
-          "price": 158100,
+          "observedAt": "2026-11-26T22:25:01.494Z",
+          "price": 165100,
           "list": 180800,
           "analysis": {
             "kind": "learning",
@@ -642,9 +895,62 @@
       }
     },
     {
+      "id": "electrolux-2003986",
+      "productId": "2003986",
+      "order": 18,
+      "name": "Fogão de Embutir Experience 5 bocas com Grill FE5EC",
+      "sourceName": "Fogão de Embutir 5 bocas Electrolux Cinza Experience Mesa de Vidro e Grill (FE5EC)",
+      "brand": "Electrolux",
+      "category": "Fogões de embutir",
+      "source": "electrolux",
+      "store": "Electrolux",
+      "url": "https://loja.electrolux.com.br/fogao-de-embutir-5-bocas-electrolux-cinza-experience-mesa-de-vidro-e-grill--fe5ec-/p",
+      "variants": [
+        {
+          "id": "310119762-1-127v",
+          "sku": "310119762",
+          "voltage": "127 V",
+          "gtin": "7909569425213",
+          "sellerId": "1",
+          "seller": "Electrolux",
+          "url": "https://loja.electrolux.com.br/fogao-de-embutir-5-bocas-electrolux-cinza-experience-mesa-de-vidro-e-grill--fe5ec-/p?skuId=310119762",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:02.185Z",
+          "price": 599900,
+          "list": 649900,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        },
+        {
+          "id": "310119763-1-220v",
+          "sku": "310119763",
+          "voltage": "220 V",
+          "gtin": "7909569425220",
+          "sellerId": "1",
+          "seller": "Electrolux",
+          "url": "https://loja.electrolux.com.br/fogao-de-embutir-5-bocas-electrolux-cinza-experience-mesa-de-vidro-e-grill--fe5ec-/p?skuId=310119763",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:02.185Z",
+          "price": null,
+          "list": null,
+          "analysis": {
+            "kind": "unavailable",
+            "days": 0
+          }
+        }
+      ],
+      "api": "https://loja.electrolux.com.br/api/catalog_system/pub/products/search?fq=productId%3A2003986&_from=0&_to=0",
+      "image": {
+        "source": "https://electrolux.vteximg.com.br/arquivos/ids/234935-480-480/82_82_Cooker_FE5EC_Front_Electrolux_Portuguese-1000x1000.jpg?v=638762727709370000",
+        "local": "assets/produtos/electrolux-2003986.jpg"
+      }
+    },
+    {
       "id": "brastemp-20112401",
       "productId": "20112401",
-      "order": 13,
+      "order": 19,
       "name": "Lava-louças Smart Sensor Inox 14 serviços BLF60AR",
       "sourceName": "Lava Louças 14 Serviços com Smart Sensor cor Inox - BLF60AR",
       "brand": "Brastemp",
@@ -657,11 +963,12 @@
           "id": "326183255-1-110v",
           "sku": "326183255",
           "voltage": "110 V",
+          "gtin": "7891129579637",
           "sellerId": "1",
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/lava-loucas-14-servicos-smart-sensor-inox-blf60ar/p?skuId=326183255",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.506Z",
+          "observedAt": "2026-11-26T22:25:00.321Z",
           "price": 329800,
           "list": 440800,
           "analysis": {
@@ -673,11 +980,12 @@
           "id": "326183256-1-220v",
           "sku": "326183256",
           "voltage": "220 V",
+          "gtin": "7891129579705",
           "sellerId": "1",
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/lava-loucas-14-servicos-smart-sensor-inox-blf60ar/p?skuId=326183256",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.506Z",
+          "observedAt": "2026-11-26T22:25:00.321Z",
           "price": 329800,
           "list": 440800,
           "analysis": {
@@ -695,7 +1003,7 @@
     {
       "id": "brastemp-20124733",
       "productId": "20124733",
-      "order": 14,
+      "order": 20,
       "name": "Cooktop a Gás 5 bocas com Chama Simmer BDD75BE",
       "sourceName": "Cooktop 5 Bocas a Gás Brastemp com Grades de Ferro Aramado e Chama Simmer - BDD75BE",
       "brand": "Brastemp",
@@ -708,11 +1016,12 @@
           "id": "326195896-1-bivolt",
           "sku": "326195896",
           "voltage": "Bivolt",
+          "gtin": "7891129595033",
           "sellerId": "1",
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/cooktop-5-bocas-gas-brastemp-ferro-aramado-chama-simmer-bdd75be/p?skuId=326195896",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.506Z",
+          "observedAt": "2026-11-26T22:25:00.321Z",
           "price": 76600,
           "list": 80600,
           "analysis": {
@@ -730,7 +1039,7 @@
     {
       "id": "consul-20112456",
       "productId": "20112456",
-      "order": 15,
+      "order": 21,
       "name": "Forno de Embutir a Gás com Grill 78 L COA84CE",
       "sourceName": "Forno de Embutir a Gás 78 Litros Preto com Grill - COA84CE",
       "brand": "Consul",
@@ -743,11 +1052,12 @@
           "id": "326183316-1-220v",
           "sku": "326183316",
           "voltage": "220 V",
+          "gtin": "7891129586727",
           "sellerId": "1",
           "seller": "Consul",
           "url": "https://www.consul.com.br/forno-de-embutir-a-gas-78-litros-preto-com-grill-coa84ce/p?skuId=326183316",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.972Z",
+          "observedAt": "2026-11-26T22:25:01.494Z",
           "price": 166600,
           "list": 179600,
           "analysis": {
@@ -765,7 +1075,7 @@
     {
       "id": "brastemp-20128059",
       "productId": "20128059",
-      "order": 16,
+      "order": 22,
       "name": "Geladeira French Door Black Inox 630 L BRO88AE",
       "sourceName": "Geladeira Inteligente B= Smart 3 Portas French Door Frost Free 630L cor Black Inox Brastemp - BRO88AE",
       "brand": "Brastemp",
@@ -778,11 +1088,12 @@
           "id": "326199398-1-bivolt",
           "sku": "326199398",
           "voltage": "Bivolt",
+          "gtin": "7891129616516",
           "sellerId": "1",
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/geladeira-inteligente-b-smart-brastemp-frost-free-3-portas-french-door-630-litros-cor-black-inox-bro88ae/p?skuId=326199398",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.506Z",
+          "observedAt": "2026-11-26T22:25:00.321Z",
           "price": 589900,
           "list": 718800,
           "analysis": {
@@ -800,7 +1111,7 @@
     {
       "id": "consul-20127959",
       "productId": "20127959",
-      "order": 17,
+      "order": 23,
       "name": "Lavadora 16 kg com Modo Eco CWN16AB",
       "sourceName": "Máquina de Lavar Consul 16Kg Branca com Modo Eco - CWN16AB",
       "brand": "Consul",
@@ -813,12 +1124,13 @@
           "id": "326199266-1-110v",
           "sku": "326199266",
           "voltage": "110 V",
+          "gtin": "7891129611368",
           "sellerId": "1",
           "seller": "Consul",
           "url": "https://www.consul.com.br/maquina-de-lavar-consul-16kg-branca-com-modo-eco-cwn16ab/p?skuId=326199266",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.972Z",
-          "price": 191579,
+          "observedAt": "2026-11-26T22:25:01.494Z",
+          "price": 197789,
           "list": 221800,
           "analysis": {
             "kind": "learning",
@@ -829,11 +1141,12 @@
           "id": "326199267-1-220v",
           "sku": "326199267",
           "voltage": "220 V",
+          "gtin": "7891129611375",
           "sellerId": "1",
           "seller": "Consul",
           "url": "https://www.consul.com.br/maquina-de-lavar-consul-16kg-branca-com-modo-eco-cwn16ab/p?skuId=326199267",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.972Z",
+          "observedAt": "2026-11-26T22:25:01.494Z",
           "price": 188900,
           "list": 221800,
           "analysis": {
@@ -849,9 +1162,98 @@
       }
     },
     {
+      "id": "brastemp-2016479",
+      "productId": "2016479",
+      "order": 24,
+      "name": "Fogão de Embutir 4 bocas com Mesa de Vidro BYO4XAE",
+      "sourceName": "Fogão Brastemp 4 Bocas de Embutir Preto com Mesa de Vidro e Dupla Chama - BYO4XAE",
+      "brand": "Brastemp",
+      "category": "Fogões de embutir",
+      "source": "brastemp",
+      "store": "Brastemp",
+      "url": "https://www.brastemp.com.br/fogao-brastemp-4-bocas-de-embutir-preto-com-mesa-de-vidro-e-dupla-chama-byo4xae/p",
+      "variants": [
+        {
+          "id": "326030984-1-bivolt",
+          "sku": "326030984",
+          "voltage": "Bivolt",
+          "gtin": "7891129541030",
+          "sellerId": "1",
+          "seller": "Brastemp",
+          "url": "https://www.brastemp.com.br/fogao-brastemp-4-bocas-de-embutir-preto-com-mesa-de-vidro-e-dupla-chama-byo4xae/p?skuId=326030984",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:00.321Z",
+          "price": 223300,
+          "list": 297700,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        }
+      ],
+      "api": "https://www.brastemp.com.br/api/catalog_system/pub/products/search?fq=productId%3A2016479&_from=0&_to=0",
+      "image": {
+        "source": "https://brastemp.vteximg.com.br/arquivos/ids/302251-480-480/01_Brastemp_Fogao_BYO4XAE_Imagem_Frontal_4.jpg?v=639295857538770000",
+        "local": "assets/produtos/brastemp-2016479.jpg"
+      }
+    },
+    {
+      "id": "electrolux-2002840",
+      "productId": "2002840",
+      "order": 25,
+      "name": "Secadora de Roupas Essential Care 11 kg STL11",
+      "sourceName": "Secadora de Roupas Electrolux 11Kg  Branca Essential Care com Função Antirrugas (STL11)",
+      "brand": "Electrolux",
+      "category": "Secadoras",
+      "source": "electrolux",
+      "store": "Electrolux",
+      "url": "https://loja.electrolux.com.br/secadora-electrolux-essential-care-branca--stl11-/p",
+      "variants": [
+        {
+          "id": "2004819-1-220v",
+          "sku": "2004819",
+          "voltage": "220 V",
+          "gtin": "7909569246665",
+          "sellerId": "1",
+          "seller": "Electrolux",
+          "url": "https://loja.electrolux.com.br/secadora-electrolux-essential-care-branca--stl11-/p?skuId=2004819",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:02.185Z",
+          "price": 349900,
+          "list": null,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        },
+        {
+          "id": "2005059-1-127v",
+          "sku": "2005059",
+          "voltage": "127 V",
+          "gtin": "7909569246658",
+          "sellerId": "1",
+          "seller": "Electrolux",
+          "url": "https://loja.electrolux.com.br/secadora-electrolux-essential-care-branca--stl11-/p?skuId=2005059",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:02.185Z",
+          "price": 349900,
+          "list": null,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        }
+      ],
+      "api": "https://loja.electrolux.com.br/api/catalog_system/pub/products/search?fq=productId%3A2002840&_from=0&_to=0",
+      "image": {
+        "source": "https://electrolux.vteximg.com.br/arquivos/ids/213556-480-480/Dryer_STL11_Straight_Frontal_Electrolux_1000x1000px.jpg?v=637715806376330000",
+        "local": "assets/produtos/electrolux-2002840.jpg"
+      }
+    },
+    {
       "id": "electrolux-2012402",
       "productId": "2012402",
-      "order": 18,
+      "order": 26,
       "name": "Air Fryer Oven Experience Vermelha 12 L EAF86",
       "sourceName": "Air Fryer Oven Electrolux por Rita Lobo 12L Digital Vermelha Escura Experience 1700W (EAF86)",
       "brand": "Electrolux",
@@ -864,11 +1266,12 @@
           "id": "310129545-1-127v",
           "sku": "310129545",
           "voltage": "127 V",
+          "gtin": "7909569508183",
           "sellerId": "1",
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-oven-5-em-1-electrolux-por-rita-lobo-12l-experience--eaf86-/p?skuId=310129545",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.338Z",
+          "observedAt": "2026-11-26T22:25:02.185Z",
           "price": 46500,
           "list": 49990,
           "analysis": {
@@ -880,11 +1283,12 @@
           "id": "310130038-1-220v",
           "sku": "310130038",
           "voltage": "220 V",
+          "gtin": "7909569504246",
           "sellerId": "1",
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-oven-5-em-1-electrolux-por-rita-lobo-12l-experience--eaf86-/p?skuId=310130038",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.338Z",
+          "observedAt": "2026-11-26T22:25:02.185Z",
           "price": 46500,
           "list": 49990,
           "analysis": {
@@ -902,7 +1306,7 @@
     {
       "id": "panasonic-45353",
       "productId": "45353",
-      "order": 19,
+      "order": 27,
       "name": "Micro-ondas Ideal+ Black Glass 21 L ST26",
       "sourceName": "Micro-ondas Ideal+ Panasonic ST26 Antiaderente 1250w 21L Black Glass - NN-ST26SBRU",
       "brand": "Panasonic",
@@ -915,11 +1319,12 @@
           "id": "398165-1-127v",
           "sku": "398165",
           "voltage": "127 V",
+          "gtin": "7896067222683",
           "sellerId": "1",
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-st26-black-glass-nn-st26sbru/p?skuId=398165",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.668Z",
+          "observedAt": "2026-11-26T22:25:03.358Z",
           "price": 49900,
           "list": 59900,
           "analysis": {
@@ -931,11 +1336,12 @@
           "id": "398166-1-220v",
           "sku": "398166",
           "voltage": "220 V",
+          "gtin": "7896067222690",
           "sellerId": "1",
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-st26-black-glass-nn-st26sbru/p?skuId=398166",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.668Z",
+          "observedAt": "2026-11-26T22:25:03.358Z",
           "price": 49900,
           "list": 59900,
           "analysis": {
@@ -953,7 +1359,7 @@
     {
       "id": "consul-1516",
       "productId": "1516",
-      "order": 20,
+      "order": 28,
       "name": "Fogão Inox 6 bocas com Botões Removíveis CFS6NAR",
       "sourceName": "Fogão Consul 6 Bocas cor Inox com Botões Removíveis e Vidro Interno Vedado - CFS6NAR",
       "brand": "Consul",
@@ -966,11 +1372,12 @@
           "id": "1877-1-bivolt",
           "sku": "1877",
           "voltage": "Bivolt",
+          "gtin": "7891129246614",
           "sellerId": "1",
           "seller": "Consul",
           "url": "https://www.consul.com.br/fogao-piso-consul-6-bocas-cfs6nar/p?skuId=1877",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.972Z",
+          "observedAt": "2026-11-26T22:25:01.494Z",
           "price": 203500,
           "list": 297400,
           "analysis": {
@@ -988,7 +1395,7 @@
     {
       "id": "brastemp-20100903",
       "productId": "20100903",
-      "order": 21,
+      "order": 29,
       "name": "Lava-louças Preta 8 serviços BLF08AE",
       "sourceName": "Lava Louças Brastemp 8 Serviços Preta - BLF08AE",
       "brand": "Brastemp",
@@ -1001,11 +1408,12 @@
           "id": "326125408-1-110v",
           "sku": "326125408",
           "voltage": "110 V",
+          "gtin": "7891129571457",
           "sellerId": "1",
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/lava-loucas-brastemp-8-servicos-preta-blf08ae/p?skuId=326125408",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.506Z",
+          "observedAt": "2026-11-26T22:25:00.321Z",
           "price": 163100,
           "list": 236200,
           "analysis": {
@@ -1017,11 +1425,12 @@
           "id": "326125409-1-220v",
           "sku": "326125409",
           "voltage": "220 V",
+          "gtin": "7891129571464",
           "sellerId": "1",
           "seller": "Brastemp",
           "url": "https://www.brastemp.com.br/lava-loucas-brastemp-8-servicos-preta-blf08ae/p?skuId=326125409",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:30.506Z",
+          "observedAt": "2026-11-26T22:25:00.321Z",
           "price": 163100,
           "list": 236200,
           "analysis": {
@@ -1039,7 +1448,7 @@
     {
       "id": "electrolux-2011267",
       "productId": "2011267",
-      "order": 22,
+      "order": 30,
       "name": "Air Fryer Expert com Vapor 7 L EAF180",
       "sourceName": "Air Fryer Electrolux por Rita Lobo 7L Digital Cinza Expert c/ Vapor e Autolimpeza 1700W (EAF180)",
       "brand": "Electrolux",
@@ -1052,11 +1461,12 @@
           "id": "310128196-1-127v",
           "sku": "310128196",
           "voltage": "127 V",
+          "gtin": "7909569478103",
           "sellerId": "1",
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-electrolux-por-rita-lobo-7l-experience-eaf180/p?skuId=310128196",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.338Z",
+          "observedAt": "2026-11-26T22:25:02.185Z",
           "price": 73990,
           "list": 85990,
           "analysis": {
@@ -1068,11 +1478,12 @@
           "id": "310128197-1-220v",
           "sku": "310128197",
           "voltage": "220 V",
+          "gtin": "7909569478110",
           "sellerId": "1",
           "seller": "Electrolux",
           "url": "https://loja.electrolux.com.br/air-fryer-electrolux-por-rita-lobo-7l-experience-eaf180/p?skuId=310128197",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.338Z",
+          "observedAt": "2026-11-26T22:25:02.185Z",
           "price": 73990,
           "list": 85990,
           "analysis": {
@@ -1088,9 +1499,115 @@
       }
     },
     {
+      "id": "brastemp-2003591",
+      "productId": "2003591",
+      "order": 31,
+      "name": "Fogão de Embutir 5 bocas com Mesa de Vidro BYS5VCR",
+      "sourceName": "Fogão Brastemp 5 Bocas de Embutir cor Inox com Mesa de Vidro e Touch Timer com Autodesligamento - BYS5VCR",
+      "brand": "Brastemp",
+      "category": "Fogões de embutir",
+      "source": "brastemp",
+      "store": "Brastemp",
+      "url": "https://www.brastemp.com.br/fogao-brastemp-5-bocas-de-embutir-cor-inox-com-mesa-de-vidro-e-touch-timer-com-autodesligamento/p",
+      "variants": [
+        {
+          "id": "2004505-1-110v",
+          "sku": "2004505",
+          "voltage": "110 V",
+          "gtin": "7891129264748",
+          "sellerId": "1",
+          "seller": "Brastemp",
+          "url": "https://www.brastemp.com.br/fogao-brastemp-5-bocas-de-embutir-cor-inox-com-mesa-de-vidro-e-touch-timer-com-autodesligamento/p?skuId=2004505",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:00.321Z",
+          "price": 468300,
+          "list": 631000,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        },
+        {
+          "id": "2004506-1-220v",
+          "sku": "2004506",
+          "voltage": "220 V",
+          "gtin": "7891129264731",
+          "sellerId": "1",
+          "seller": "Brastemp",
+          "url": "https://www.brastemp.com.br/fogao-brastemp-5-bocas-de-embutir-cor-inox-com-mesa-de-vidro-e-touch-timer-com-autodesligamento/p?skuId=2004506",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:00.321Z",
+          "price": null,
+          "list": null,
+          "analysis": {
+            "kind": "unavailable",
+            "days": 0
+          }
+        }
+      ],
+      "api": "https://www.brastemp.com.br/api/catalog_system/pub/products/search?fq=productId%3A2003591&_from=0&_to=0",
+      "image": {
+        "source": "https://brastemp.vteximg.com.br/arquivos/ids/294558-480-480/01_Fogao_BYS5VCR_Brastemp_BG.jpg?v=639234532789970000",
+        "local": "assets/produtos/brastemp-2003591.jpg"
+      }
+    },
+    {
+      "id": "electrolux-2012931",
+      "productId": "2012931",
+      "order": 32,
+      "name": "Depurador de Ar Inox 80 cm com Filtragem Dupla DE8SS",
+      "sourceName": "Depurador de Ar Electrolux 80cm Inox Alto Poder de Sucção, Luz LED e Filtragem Dupla (DE8SS)",
+      "brand": "Electrolux",
+      "category": "Depuradores",
+      "source": "electrolux",
+      "store": "Electrolux",
+      "url": "https://loja.electrolux.com.br/depurador-de-ar-electrolux-80cm-inox-alto-poder-de-succao--luz-led-e-filtragem-dupla-de8ss/p",
+      "variants": [
+        {
+          "id": "310130044-1-127v",
+          "sku": "310130044",
+          "voltage": "127 V",
+          "gtin": "7909569507285",
+          "sellerId": "1",
+          "seller": "Electrolux",
+          "url": "https://loja.electrolux.com.br/depurador-de-ar-electrolux-80cm-inox-alto-poder-de-succao--luz-led-e-filtragem-dupla-de8ss/p?skuId=310130044",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:02.185Z",
+          "price": 59900,
+          "list": 69900,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        },
+        {
+          "id": "310130045-1-220v",
+          "sku": "310130045",
+          "voltage": "220 V",
+          "gtin": "7909569507292",
+          "sellerId": "1",
+          "seller": "Electrolux",
+          "url": "https://loja.electrolux.com.br/depurador-de-ar-electrolux-80cm-inox-alto-poder-de-succao--luz-led-e-filtragem-dupla-de8ss/p?skuId=310130045",
+          "check": "ok",
+          "observedAt": "2026-11-26T22:25:02.185Z",
+          "price": 59900,
+          "list": 69900,
+          "analysis": {
+            "kind": "learning",
+            "days": 0
+          }
+        }
+      ],
+      "api": "https://loja.electrolux.com.br/api/catalog_system/pub/products/search?fq=productId%3A2012931&_from=0&_to=0",
+      "image": {
+        "source": "https://electrolux.vteximg.com.br/arquivos/ids/289984-480-480/Hood_DE8SS_Front_Electrolux_Portuguese_Rev01-1000x1000.jpg?v=639081838994400000",
+        "local": "assets/produtos/electrolux-2012931.jpg"
+      }
+    },
+    {
       "id": "panasonic-45223",
       "productId": "45223",
-      "order": 23,
+      "order": 33,
       "name": "Micro-ondas Intuitive+ 4 em 1 com Airfryer 30 L CD89",
       "sourceName": "Micro-ondas Intuitive+ Panasonic CD89 4 em 1 Airfryer 30L Black Glass - NN-CD89NBRU",
       "brand": "Panasonic",
@@ -1103,11 +1620,12 @@
           "id": "397979-1-127v",
           "sku": "397979",
           "voltage": "127 V",
+          "gtin": "7896067222584",
           "sellerId": "1",
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-cd89-black-glass-nn-cd89nbru/p?skuId=397979",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.668Z",
+          "observedAt": "2026-11-26T22:25:03.358Z",
           "price": 129900,
           "list": 209900,
           "analysis": {
@@ -1119,11 +1637,12 @@
           "id": "397982-1-220v",
           "sku": "397982",
           "voltage": "220 V",
+          "gtin": "7896067222591",
           "sellerId": "1",
           "seller": "Panasonic",
           "url": "https://loja.panasonic.com.br/micro-ondas-panasonic-cd89-black-glass-nn-cd89nbru/p?skuId=397982",
           "check": "ok",
-          "observedAt": "2026-11-26T21:11:31.668Z",
+          "observedAt": "2026-11-26T22:25:03.358Z",
           "price": 129900,
           "list": 209900,
           "analysis": {
