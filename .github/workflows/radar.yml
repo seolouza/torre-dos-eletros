@@ -1,0 +1,71 @@
+name: Radar de preços
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: torre-dos-eletros-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Verificar catálogo
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Coletar nas lojas
+        if: github.event_name != 'push'
+        run: npm run collect
+      - run: npm test
+      - run: npm run check:data
+      - name: Instalar testes de interface
+        if: github.event_name == 'push'
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Testar no celular e no desktop
+        if: github.event_name == 'push'
+        run: npm run test:browser
+      - name: Guardar os registros verificados
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- site/data site/assets/produtos
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza observações de preços das lojas"
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    name: Publicar no GitHub Pages
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar site
+        id: deployment
+        uses: actions/deploy-pages@v4
