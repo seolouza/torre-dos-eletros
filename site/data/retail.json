@@ -6,10 +6,10 @@
       "name": "Amazon Brasil",
       "url": "https://www.amazon.com.br",
       "method": "Cupoom e RedeAchados",
-      "collected": 2,
+      "collected": 1,
       "expected": 2,
-      "checkedAt": "2026-11-26T23:02:21.238Z",
-      "status": "ok"
+      "checkedAt": "2026-11-27T08:33:31.659Z",
+      "status": "partial"
     },
     {
       "id": "magalu",
@@ -18,7 +18,7 @@
       "method": "Catálogo parceiro Jota Agora",
       "collected": 2,
       "expected": 5,
-      "checkedAt": "2026-11-26T23:02:21.983Z",
+      "checkedAt": "2026-11-27T08:33:32.504Z",
       "status": "partial"
     },
     {
@@ -28,7 +28,7 @@
       "method": "Catálogo da loja",
       "collected": 6,
       "expected": 6,
-      "checkedAt": "2026-11-26T23:02:23.357Z",
+      "checkedAt": "2026-11-27T08:33:33.193Z",
       "status": "ok"
     }
   ],
@@ -48,11 +48,11 @@
       "payment": "Condição não informada",
       "indirect": true,
       "sourceDate": "2026-11-26",
-      "sourceLabel": "Fonte conferiu em 26/11/2026 às 08h29",
+      "sourceLabel": "Fonte conferiu em 26/11/2026 às 23h04",
       "id": "varejo-amazon-b07ftnp6gv-nao-identificado-advertised",
       "store": "Amazon Brasil",
-      "check": "ok",
-      "checkedAt": "2026-11-26T23:02:21.238Z",
+      "check": "dated",
+      "checkedAt": "2026-11-27T08:33:31.659Z",
       "price": 192800,
       "list": null,
       "observedAt": "2026-11-26T22:12:05.644Z",
@@ -85,7 +85,7 @@
       "id": "varejo-magalu-241075300-magazineluiza-pix",
       "store": "Magalu",
       "check": "error",
-      "checkedAt": "2026-11-26T23:02:21.461Z",
+      "checkedAt": "2026-11-27T08:33:31.843Z",
       "price": 424320,
       "list": null,
       "observedAt": "2026-11-26T22:12:05.992Z",
@@ -118,7 +118,7 @@
       "id": "varejo-magalu-241352100-magazineluiza-pix",
       "store": "Magalu",
       "check": "ok",
-      "checkedAt": "2026-11-26T23:02:21.652Z",
+      "checkedAt": "2026-11-27T08:33:32.098Z",
       "price": 199900,
       "list": null,
       "observedAt": "2026-11-26T22:12:06.115Z",
@@ -151,7 +151,7 @@
       "id": "varejo-magalu-241352200-magazineluiza-pix",
       "store": "Magalu",
       "check": "error",
-      "checkedAt": "2026-11-26T23:02:21.714Z",
+      "checkedAt": "2026-11-27T08:33:32.141Z",
       "price": 199900,
       "list": null,
       "observedAt": "2026-11-26T22:12:06.253Z",
@@ -185,7 +185,7 @@
       "id": "varejo-magalu-240428600-magazineluiza-pix",
       "store": "Magalu",
       "check": "ok",
-      "checkedAt": "2026-11-26T23:02:21.933Z",
+      "checkedAt": "2026-11-27T08:33:32.453Z",
       "price": 49990,
       "list": null,
       "observedAt": "2026-11-26T22:12:06.380Z",
@@ -219,7 +219,7 @@
       "id": "varejo-magalu-240428700-magazineluiza-pix",
       "store": "Magalu",
       "check": "error",
-      "checkedAt": "2026-11-26T23:02:21.983Z",
+      "checkedAt": "2026-11-27T08:33:32.504Z",
       "price": 54900,
       "list": null,
       "observedAt": "2026-11-26T22:12:06.516Z",
@@ -252,10 +252,10 @@
       "id": "varejo-fastshop-12548-1-sale",
       "store": "Fast Shop",
       "check": "ok",
-      "checkedAt": "2026-11-26T23:02:22.471Z",
+      "checkedAt": "2026-11-27T08:33:32.854Z",
       "price": 183936,
       "list": 238900,
-      "observedAt": "2026-11-26T23:02:22.471Z",
+      "observedAt": "2026-11-27T08:33:32.854Z",
       "points": [
         {
           "at": "2026-11-26T22:12:07.307Z",
@@ -276,11 +276,16 @@
           "at": "2026-11-26T23:02:22.471Z",
           "price": 183936,
           "list": 238900
+        },
+        {
+          "at": "2026-11-27T08:33:32.854Z",
+          "price": 183936,
+          "list": 238900
         }
       ],
       "analysis": {
         "kind": "learning",
-        "days": 0
+        "days": 1
       }
     },
     {
@@ -301,10 +306,10 @@
       "id": "varejo-fastshop-75574-1-sale",
       "store": "Fast Shop",
       "check": "ok",
-      "checkedAt": "2026-11-26T23:02:22.985Z",
+      "checkedAt": "2026-11-27T08:33:33.059Z",
       "price": 372234,
       "list": 498900,
-      "observedAt": "2026-11-26T23:02:22.985Z",
+      "observedAt": "2026-11-27T08:33:33.059Z",
       "points": [
         {
           "at": "2026-11-26T22:12:07.876Z",
@@ -325,11 +330,16 @@
           "at": "2026-11-26T23:02:22.985Z",
           "price": 372234,
           "list": 498900
+        },
+        {
+          "at": "2026-11-27T08:33:33.059Z",
+          "price": 372234,
+          "list": 498900
         }
       ],
       "analysis": {
         "kind": "learning",
-        "days": 0
+        "days": 1
       }
     },
     {
@@ -350,10 +360,10 @@
       "id": "varejo-fastshop-75575-1-sale",
       "store": "Fast Shop",
       "check": "ok",
-      "checkedAt": "2026-11-26T23:02:22.986Z",
+      "checkedAt": "2026-11-27T08:33:33.059Z",
       "price": 372234,
       "list": 498900,
-      "observedAt": "2026-11-26T23:02:22.985Z",
+      "observedAt": "2026-11-27T08:33:33.059Z",
       "points": [
         {
           "at": "2026-11-26T22:12:07.877Z",
@@ -374,11 +384,16 @@
           "at": "2026-11-26T23:02:22.985Z",
           "price": 372234,
           "list": 498900
+        },
+        {
+          "at": "2026-11-27T08:33:33.059Z",
+          "price": 372234,
+          "list": 498900
         }
       ],
       "analysis": {
         "kind": "learning",
-        "days": 0
+        "days": 1
       }
     },
     {
@@ -399,10 +414,10 @@
       "id": "varejo-fastshop-94938-1-sale",
       "store": "Fast Shop",
       "check": "ok",
-      "checkedAt": "2026-11-26T23:02:23.356Z",
+      "checkedAt": "2026-11-27T08:33:33.192Z",
       "price": 72234,
       "list": 157395,
-      "observedAt": "2026-11-26T23:02:23.356Z",
+      "observedAt": "2026-11-27T08:33:33.192Z",
       "points": [
         {
           "at": "2026-11-26T22:12:08.437Z",
@@ -423,11 +438,16 @@
           "at": "2026-11-26T23:02:23.356Z",
           "price": 72234,
           "list": 157395
+        },
+        {
+          "at": "2026-11-27T08:33:33.192Z",
+          "price": 72234,
+          "list": 157395
         }
       ],
       "analysis": {
         "kind": "learning",
-        "days": 0
+        "days": 1
       }
     },
     {
@@ -448,10 +468,10 @@
       "id": "varejo-fastshop-94939-1-sale",
       "store": "Fast Shop",
       "check": "ok",
-      "checkedAt": "2026-11-26T23:02:23.357Z",
+      "checkedAt": "2026-11-27T08:33:33.193Z",
       "price": 72234,
       "list": 156345,
-      "observedAt": "2026-11-26T23:02:23.357Z",
+      "observedAt": "2026-11-27T08:33:33.192Z",
       "points": [
         {
           "at": "2026-11-26T22:12:08.437Z",
@@ -472,11 +492,16 @@
           "at": "2026-11-26T23:02:23.357Z",
           "price": 72234,
           "list": 156345
+        },
+        {
+          "at": "2026-11-27T08:33:33.192Z",
+          "price": 72234,
+          "list": 156345
         }
       ],
       "analysis": {
         "kind": "learning",
-        "days": 0
+        "days": 1
       }
     },
     {
@@ -496,8 +521,8 @@
       "sourceLabel": "A fonte informa 14:11 (Brasília), sem indicar o dia",
       "id": "varejo-amazon-b0bvs63s7x-brastemp-oficial-advertised",
       "store": "Amazon Brasil",
-      "check": "ok",
-      "checkedAt": "2026-11-26T23:02:20.743Z",
+      "check": "error",
+      "checkedAt": "2026-11-27T08:33:31.310Z",
       "price": 162900,
       "list": null,
       "observedAt": "2026-11-26T23:02:20.707Z",
@@ -538,10 +563,10 @@
       "id": "varejo-fastshop-12551-1-sale",
       "store": "Fast Shop",
       "check": "ok",
-      "checkedAt": "2026-11-26T23:02:22.694Z",
+      "checkedAt": "2026-11-27T08:33:32.971Z",
       "price": 303085,
       "list": 417900,
-      "observedAt": "2026-11-26T23:02:22.694Z",
+      "observedAt": "2026-11-27T08:33:32.970Z",
       "points": [
         {
           "at": "2026-11-26T22:15:36.897Z",
@@ -557,11 +582,16 @@
           "at": "2026-11-26T23:02:22.694Z",
           "price": 303085,
           "list": 417900
+        },
+        {
+          "at": "2026-11-27T08:33:32.970Z",
+          "price": 303085,
+          "list": 417900
         }
       ],
       "analysis": {
         "kind": "learning",
-        "days": 0
+        "days": 1
       }
     }
   ]
