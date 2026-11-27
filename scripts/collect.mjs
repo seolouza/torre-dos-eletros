@@ -65,35 +65,38 @@ let observations = 0;
 for (const source of sources) {
   const entries = watchlist.filter(entry => entry.source === source.id);
   let good = 0;
-  try {
-    const response = await download(endpoint(source, entries.map(e => e.productId)), "application/json");
-    if (!Array.isArray(response)) throw new Error("O catálogo não retornou uma lista");
-    const at = new Date().toISOString();
-    for (const entry of entries) {
-      const previous = products.get(entry.id);
-      try {
-        const raw = response.find(p => String(p.productId) === entry.productId);
-        const journalPath = path.join(historyDir, entry.id + ".json");
-        const journal = await readJson(journalPath, { id: entry.id, variants: {} });
-        const observed = observeProduct(raw, entry, source, at, previous, journal);
-        observed.product.api = endpoint(source, [entry.productId]);
-        observed.product.image = await cachePhoto(raw, entry, previous?.image);
-        await writeAtomic(journalPath, JSON.stringify(observed.journal) + "\n");
-        products.set(entry.id, observed.product);
-        observations += observed.count;
-        good++;
-      } catch (error) {
-        if (error.code || error instanceof SyntaxError) throw error;
-        console.warn(entry.id + " • " + error.message);
-        if (previous) products.set(entry.id, { ...previous, variants: previous.variants.map(v => ({ ...v, check: "missing" })) });
+  for (let offset = 0; offset < entries.length; offset += 50) {
+    const batch = entries.slice(offset, offset + 50);
+    try {
+      const response = await download(endpoint(source, batch.map(e => e.productId)), "application/json");
+      if (!Array.isArray(response)) throw new Error("O catálogo não retornou uma lista");
+      const at = new Date().toISOString();
+      for (const entry of batch) {
+        const previous = products.get(entry.id);
+        try {
+          const raw = response.find(p => String(p.productId) === entry.productId);
+          const journalPath = path.join(historyDir, entry.id + ".json");
+          const journal = await readJson(journalPath, { id: entry.id, variants: {} });
+          const observed = observeProduct(raw, entry, source, at, previous, journal);
+          observed.product.api = endpoint(source, [entry.productId]);
+          observed.product.image = await cachePhoto(raw, entry, previous?.image);
+          await writeAtomic(journalPath, JSON.stringify(observed.journal) + "\n");
+          products.set(entry.id, observed.product);
+          observations += observed.count;
+          good++;
+        } catch (error) {
+          if (error.code || error instanceof SyntaxError) throw error;
+          console.warn(entry.id + " • " + error.message);
+          if (previous) products.set(entry.id, { ...previous, variants: previous.variants.map(v => ({ ...v, check: "missing" })) });
+        }
       }
-    }
-  } catch (error) {
-    if (error.code && !["ECONNRESET", "ETIMEDOUT", "ENOTFOUND"].includes(error.code)) throw error;
-    console.warn(source.name + " • " + error.message);
-    for (const entry of entries) {
-      const previous = products.get(entry.id);
-      if (previous) products.set(entry.id, { ...previous, variants: previous.variants.map(v => ({ ...v, check: "error" })) });
+    } catch (error) {
+      if (error.code && !["ECONNRESET", "ETIMEDOUT", "ENOTFOUND"].includes(error.code)) throw error;
+      console.warn(source.name + " • " + error.message);
+      for (const entry of batch) {
+        const previous = products.get(entry.id);
+        if (previous) products.set(entry.id, { ...previous, variants: previous.variants.map(v => ({ ...v, check: "error" })) });
+      }
     }
   }
   results.push({ id: source.id, name: source.name, url: source.origin, checkedAt: new Date().toISOString(),

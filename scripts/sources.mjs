@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 // IDs dos produtos nos catálogos públicos. Os títulos curtos identificam os mesmos modelos.
 export const sources = [
   { id: "brastemp", name: "Brastemp", origin: "https://www.brastemp.com.br", sellerId: "1" },
@@ -6,7 +8,7 @@ export const sources = [
   { id: "panasonic", name: "Panasonic", origin: "https://loja.panasonic.com.br", sellerId: "1" },
 ];
 
-export const watchlist = [
+const initialProducts = [
   ["brastemp", "2016489", "Fogões de embutir", "Fogão de Embutir Inox 4 bocas Dupla Chama BYO4EBR"],
   ["brastemp", "20127872", "Geladeiras", "Geladeira Inverse Frost Free 500 L BRE66AK"],
   ["consul", "20127885", "Lavadoras", "Lavadora 14 kg com Modo Eco CWN14AB"],
@@ -41,7 +43,12 @@ export const watchlist = [
   ["brastemp", "2003591", "Fogões de embutir", "Fogão de Embutir 5 bocas com Mesa de Vidro BYS5VCR"],
   ["electrolux", "2012931", "Depuradores", "Depurador de Ar Inox 80 cm com Filtragem Dupla DE8SS"],
   ["panasonic", "45223", "Micro-ondas", "Micro-ondas Intuitive+ 4 em 1 com Airfryer 30 L CD89"],
-].map(([source, productId, category, name], order) => ({ source, productId, category, name, order, id: source + "-" + productId }));
+];
+
+export const watchlistFile = new URL("./watchlist.json", import.meta.url);
+export const addedProducts = JSON.parse(await readFile(watchlistFile, "utf8"));
+export const watchlist = [...initialProducts, ...addedProducts]
+  .map(([source, productId, category, name], order) => ({ source, productId, category, name, order, id: source + "-" + productId }));
 
 export function endpoint(source, ids) {
   const url = new URL("/api/catalog_system/pub/products/search", source.origin);

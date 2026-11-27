@@ -5,21 +5,42 @@ on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
+  issues:
+    types: [opened, edited, reopened]
 
 permissions:
   contents: read
 
 concurrency:
-  group: torre-dos-eletros-pages
-  cancel-in-progress: false
+  group: >-
+    ${{ (github.event_name != 'issues' ||
+         (github.repository == 'seolouza/torre-dos-eletros' &&
+          github.event.sender.login == 'seolouza' &&
+          github.event.issue.user.login == 'seolouza' &&
+          github.event.issue.author_association == 'OWNER' &&
+          github.event.issue.state == 'open' &&
+          github.event.issue.title == '[Adicionar produto]')) &&
+        'torre-dos-eletros-pages' || format('issue-ignorada-{0}', github.run_id) }}
+  queue: max
 
 jobs:
   prepare:
     name: Verificar catálogo
+    if: >-
+      github.event_name != 'issues' ||
+      (github.repository == 'seolouza/torre-dos-eletros' &&
+       github.event.sender.login == 'seolouza' &&
+       github.event.issue.user.login == 'seolouza' &&
+       github.event.issue.author_association == 'OWNER' &&
+       github.event.issue.state == 'open' &&
+       github.event.issue.title == '[Adicionar produto]')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: write
+    outputs:
+      product: ${{ steps.register.outputs.id }}
+      existing: ${{ steps.register.outputs.existing }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,9 +49,18 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - name: Cadastrar produto da issue
+        id: register
+        if: github.event_name == 'issues'
+        run: node scripts/register-product.mjs
       - name: Coletar nas lojas
         if: github.event_name != 'push'
         run: npm run collect
+      - name: Verificar a presença do produto no catálogo
+        if: github.event_name == 'issues'
+        env:
+          REGISTERED_PRODUCT: ${{ steps.register.outputs.id }}
+        run: node scripts/register-product.mjs --check
       - run: npm test
       - run: npm run check:data
       - name: Instalar testes de interface
@@ -44,7 +74,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- site/data site/assets/produtos
+          git add -- scripts/watchlist.json site/data site/assets/produtos
           if ! git diff --cached --quiet; then
             git commit -m "Atualiza observações de preços das lojas"
             git push origin HEAD:main
@@ -68,3 +98,34 @@ jobs:
       - name: Publicar site
         id: deployment
         uses: actions/deploy-pages@v4
+
+  report:
+    name: Atualizar a issue de cadastro
+    needs: [prepare, deploy]
+    if: ${{ always() && github.event_name == 'issues' && needs.prepare.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          PRODUCT: ${{ needs.prepare.outputs.product }}
+          EXISTING: ${{ needs.prepare.outputs.existing }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const target = { ...context.repo, issue_number: issue.number };
+            const { data: current } = await github.rest.issues.get(target);
+            if (current.state !== "open" || current.title !== issue.title || current.body !== issue.body) return;
+            const run = process.env.GITHUB_SERVER_URL + "/" + process.env.GITHUB_REPOSITORY + "/actions/runs/" + process.env.GITHUB_RUN_ID;
+            const published = process.env.DEPLOY_RESULT === "success";
+            const product = process.env.PRODUCT;
+            const body = published
+              ? (process.env.EXISTING === "true"
+                ? "O produto `" + product + "` já estava cadastrado. O Radar foi publicado."
+                : "O produto `" + product + "` foi cadastrado e publicado no Radar.")
+              : "A execução do cadastro não foi concluída. Consulte os detalhes e edite a issue para tentar novamente.";
+            await github.rest.issues.createComment({ ...target, body: body + "\n\n[Ver execução](" + run + ")" });
+            if (published) await github.rest.issues.update({ ...target, state: "closed", state_reason: "completed" });

@@ -43,6 +43,8 @@ h1{margin-top:10px;font-size:clamp(2.55rem,5.1vw,4.15rem);font-weight:750;line-h
 .catalog{padding:25px 0 44px}
 .catalog-heading,.catalog-toolbar,.results-tools,.groups,.sort-field,.field,.panel-actions,.card-bottom,.source-line,.brand-line,.detail-tools,.dialog-price,.chart-header,.chart-periods,.footer-inner,.icon-btn{display:flex;align-items:center}
 .catalog-heading{justify-content:space-between;gap:12px;margin-bottom:16px}
+.catalog-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+#submission-open{white-space:nowrap}
 h2{font-size:clamp(1.48rem,2.5vw,2rem);font-weight:750;line-height:1.15;letter-spacing:-.052em}
 .catalog-heading p{margin-top:3px;color:var(--sub);font-size:.875rem}
 .sort-field{position:relative;gap:6px;color:var(--sub)}
@@ -109,6 +111,15 @@ dialog::backdrop{background:#17142982;backdrop-filter:blur(3px)}body:has(dialog[
 .dialog-symbol .icon{width:1.5rem;height:1.5rem}.dialog-inner h2{font-size:1.6rem;padding-right:30px}
 .dialog-inner h3{font-size:1.11rem;letter-spacing:-.027em;margin:20px 0 7px}
 .dialog-inner p{color:var(--sub);font-size:.925rem;margin:8px 0 0}
+#submission{width:min(500px,calc(100vw - 24px))}
+.submission-form{display:grid;gap:7px;margin-top:20px}
+.submission-form label{font-weight:650;font-size:.875rem}
+.submission-form label span{font-weight:400;color:var(--sub)}
+.submission-form input:not([type="hidden"]){width:100%;min-height:43px;padding:8px 12px;border:1px solid #d8dce6;border-radius:8px;color:var(--ink)}
+.submission-form input[aria-invalid="true"]{border-color:#9b2c28}
+.submission-form p{margin:0 0 6px;font-size:.85rem}
+.submission-form .error-text{color:#9b2c28}
+.submission-form .panel-actions{margin-top:6px}
 .legend-list,.source-list{list-style:none;padding:0;margin:10px 0}.legend-list li{display:flex;align-items:flex-start;gap:8px;margin:12px 0;font-size:.875rem;color:var(--sub)}
 .source-list{display:flex;flex-wrap:wrap;gap:7px}.source-list li{padding:4px 8px;background:var(--soft);border:1px solid var(--line);border-radius:6px;font-size:.83rem}
 .method-foot{border-top:1px solid var(--line);padding-top:12px}

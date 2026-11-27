@@ -2,6 +2,12 @@
 
 Radar brasileiro de preços de eletrodomésticos. Compare ofertas por loja, categoria, marca, voltagem e faixa de preço, salve favoritos e consulte o histórico de cada variante. [Abrir o site](https://seolouza.github.io/torre-dos-eletros/)
 
+## Como adicionar um produto pelo site
+
+Abra **Adicionar produto**, cole o link da página do eletrodoméstico e escolha uma categoria, se desejar. O site abre uma solicitação preenchida no GitHub. Entre na sua conta e confirme o envio. O cadastro automático aceita páginas de produto das lojas Brastemp, Consul, Electrolux e Panasonic enviadas pelo proprietário do repositório. Outros participantes e links de outros varejistas entram como sugestões para revisão.
+
+O coletor confere o produto no catálogo da loja. Depois da primeira coleta válida e da publicação, o modelo aparece no radar. O histórico começa com os preços que a loja efetivamente informar. O pedido pode ser acompanhado na [lista de solicitações](https://github.com/seolouza/torre-dos-eletros/issues).
+
 ## De onde vêm os dados
 
 O coletor consulta por ID fixo os catálogos públicos das lojas de fábrica Brastemp, Consul, Electrolux e Panasonic. A seleção inclui fogões de embutir, fogões de piso, cooktops, fornos, depuradores e secadoras. As fotos dos produtos vêm das lojas. A imagem de capa é uma ilustração editorial.

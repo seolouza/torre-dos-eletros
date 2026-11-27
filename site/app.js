@@ -1,6 +1,7 @@
 import { DAY, HOUR, ZONE, attachMarket, dateTime, money, selectOffers, signals, signalFor } from "./model.js";
 import { priceChart } from "./chart.js";
 import { archiveSection, compareStores, drawArchive, escape, offerDate } from "./market-view.js";
+import { bindProductSubmission } from "./submission.js";
 
 const $ = id => document.getElementById(id);
 const icon = name => '<svg class="icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#' + name + '"></use></svg>';
@@ -371,4 +372,5 @@ window.addEventListener("storage", e => {
   if (e.key === storageKey || e.key === null) { favorites = loadFavorites(); updateFavCount(); renderCatalog(); }
 });
 updateFavCount();
+bindProductSubmission();
 loadCatalog();

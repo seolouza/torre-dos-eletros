@@ -43,7 +43,10 @@
     <section class="catalog" aria-labelledby="catalog-title">
       <div class="catalog-heading">
         <div><h2 id="catalog-title">Produtos no radar</h2><p id="catalog-note">Ofertas de lojas e comparadores brasileiros.</p></div>
-        <div class="sort-field"><i data-icon="sort"></i><select id="sort" aria-label="Ordenar produtos"><option value="relevance">Relevância</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome (A–Z)</option></select><i data-icon="chevron"></i></div>
+        <div class="catalog-actions">
+          <button id="submission-open" class="primary-btn" type="button" aria-haspopup="dialog" hidden>Adicionar produto</button>
+          <div class="sort-field"><i data-icon="sort"></i><select id="sort" aria-label="Ordenar produtos"><option value="relevance">Relevância</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="name">Nome (A–Z)</option></select><i data-icon="chevron"></i></div>
+        </div>
       </div>
       <div class="filters" aria-label="Filtros de produtos">
         <label class="search field"><i data-icon="search"></i><input id="search" type="search" placeholder="Buscar produto ou modelo" aria-label="Buscar produto ou modelo" autocomplete="off"></label>
@@ -98,6 +101,28 @@
     <p>Os preços estão em reais. Estoque, frete, cupons e pagamento podem mudar o total no checkout. Os horários exibidos são de Brasília.</p>
     <p class="method-foot">Os favoritos ficam salvos neste navegador. <a href="https://github.com/seolouza/torre-dos-eletros" target="_blank" rel="noopener">Consultar código e dados</a></p>
   </div></dialog>
+  <dialog id="submission" aria-labelledby="submission-title">
+    <button id="submission-close" class="icon-btn dialog-close" type="button" aria-label="Fechar cadastro"><i data-icon="close"></i></button>
+    <div class="dialog-inner">
+      <div class="dialog-symbol"><i data-icon="box"></i></div>
+      <h2 id="submission-title">Adicionar produto</h2>
+      <p>O dono do repositório pode cadastrar produtos para a coleta automática. Os demais visitantes podem enviar sugestões para revisão.</p>
+      <p>A coleta automática por link aceita páginas de produto das lojas oficiais Brastemp, Consul, Electrolux e Panasonic. Links de outros varejistas são sugestões para análise manual.</p>
+      <form id="submission-form" class="submission-form" action="https://github.com/seolouza/torre-dos-eletros/issues/new" method="get" target="_blank" rel="noopener" novalidate>
+        <label for="submission-url">URL do produto</label>
+        <input id="submission-url" type="url" placeholder="https://…" maxlength="1500" required autofocus aria-describedby="submission-feedback">
+        <p id="submission-feedback" aria-live="polite" hidden></p>
+        <label for="submission-category">Categoria <span>(opcional)</span></label>
+        <input id="submission-category" type="text" maxlength="60" placeholder="Ex.: Geladeiras">
+        <input type="hidden" name="title" id="submission-issue-title">
+        <input type="hidden" name="body" id="submission-body">
+        <p>Confira e publique a solicitação no GitHub. É preciso ter uma conta.</p>
+        <div class="panel-actions">
+          <button class="primary-btn" type="submit">Continuar no GitHub</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
