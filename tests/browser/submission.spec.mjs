@@ -27,7 +27,10 @@ test("adicionar produto valida o link e prepara a solicitação no GitHub", asyn
   await expect(dialog.getByText(/compatível com a coleta automática/)).toBeVisible();
   const automatic = await openIssue(page, submit);
   expect(automatic.searchParams.get("title")).toBe("[Adicionar produto]");
-  expect(automatic.searchParams.get("body")).toBe("URL: https://loja.electrolux.com.br/geladeira-teste/p\nCategoria: Geladeiras");
+  expect(automatic.searchParams.get("body").split(/\r?\n/)).toEqual([
+    "URL: https://loja.electrolux.com.br/geladeira-teste/p",
+    "Categoria: Geladeiras",
+  ]);
 
   await url.fill("https://varejista.com.br/produto?sku=123");
   await category.fill("");
