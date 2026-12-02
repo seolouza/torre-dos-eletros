@@ -13,7 +13,7 @@
       "url": "https://caiupreco.com.br/produto/microondas-panasonic-nn-st66nbru-black-glass-34l-dupla-refeicao-mlb22491295",
       "condition": "Preços publicados para o anúncio MLB22491295. Cada intervalo usa a data de início publicada.",
       "kind": "promotion",
-      "retrievedAt": "2026-12-01T02:03:25.791Z",
+      "retrievedAt": "2026-12-02T02:29:37.718Z",
       "points": [
         {
           "date": "2026-10-01",
@@ -49,7 +49,7 @@
       "url": "https://cupoom.com.br/produtos/lava-loucas-brastemp-com-smart-sensor-inox-com-15-servicos-05-ljazaz9",
       "condition": "Capturas do anúncio. A fonte não especifica pagamento, frete ou cupom por leitura.",
       "kind": "tracking",
-      "retrievedAt": "2026-12-01T02:03:27.434Z",
+      "retrievedAt": "2026-12-02T02:29:38.225Z",
       "points": [
         {
           "date": "2026-10-27",
@@ -133,7 +133,7 @@
       "url": "https://cupoom.com.br/produtos/geladeira-refrigerador-brastemp-frost-free-duplex-385l-brm46mk-evox-n3pn8mi",
       "condition": "Capturas do anúncio. A fonte não especifica pagamento, frete ou cupom por leitura.",
       "kind": "tracking",
-      "retrievedAt": "2026-12-01T02:03:28.059Z",
+      "retrievedAt": "2026-12-02T02:29:38.456Z",
       "points": [
         {
           "date": "2026-10-27",
@@ -294,6 +294,14 @@
         {
           "date": "2026-11-29",
           "price": 315684
+        },
+        {
+          "date": "2026-11-30",
+          "price": 299900
+        },
+        {
+          "date": "2026-11-30",
+          "price": 315684
         }
       ]
     },
@@ -309,7 +317,7 @@
       "url": "https://cupoom.com.br/produtos/fogao-brastemp-4-bocas-de-embutir-inox-com-dupla-chama-e-grades-u4vzfn1",
       "condition": "Capturas do anúncio. A fonte não especifica pagamento, frete ou cupom por leitura.",
       "kind": "tracking",
-      "retrievedAt": "2026-12-01T02:03:27.562Z",
+      "retrievedAt": "2026-12-02T02:29:38.251Z",
       "points": [
         {
           "date": "2026-10-27",
@@ -366,6 +374,10 @@
         {
           "date": "2026-11-27",
           "price": 158900
+        },
+        {
+          "date": "2026-11-30",
+          "price": 179900
         }
       ]
     },
@@ -381,7 +393,7 @@
       "url": "https://cupoom.com.br/produtos/fogao-brastemp-5-bocas-de-embutir-inox-com-turbo-chama-e-touch-timer-yp9adqg",
       "condition": "Capturas do anúncio. A fonte não especifica pagamento, frete ou cupom por leitura.",
       "kind": "tracking",
-      "retrievedAt": "2026-12-01T02:03:27.775Z",
+      "retrievedAt": "2026-12-02T02:29:38.332Z",
       "points": [
         {
           "date": "2026-10-27",
@@ -441,7 +453,7 @@
       "url": "https://farejapreco.com.br/p/mercadolivre-MLB66484708/maquina-de-lavar-consul-14kg-branca-com-modo-eco-cwn14ab",
       "condition": "Preço anunciado em cada leitura, sem frete, cupom, desconto no Pix ou cashback.",
       "kind": "tracking",
-      "retrievedAt": "2026-11-30T08:22:34.973Z",
+      "retrievedAt": "2026-12-02T02:29:37.235Z",
       "points": [
         {
           "date": "2026-10-24",
@@ -577,7 +589,7 @@
       "url": "https://farejapreco.com.br/p/mercadolivre-MLB66787132/maquina-de-lavar-consul-14kg-branca-com-modo-eco-cwn14ab",
       "condition": "Preço anunciado em cada leitura, sem frete, cupom, desconto no Pix ou cashback.",
       "kind": "tracking",
-      "retrievedAt": "2026-11-30T08:22:35.041Z",
+      "retrievedAt": "2026-12-02T02:29:37.205Z",
       "points": [
         {
           "date": "2026-10-30",
@@ -646,7 +658,7 @@
       "condition": "Preço anunciado em cada leitura, sem frete, cupom, desconto no Pix ou cashback.",
       "kind": "tracking",
       "dailyReference": true,
-      "retrievedAt": "2026-12-01T02:03:25.778Z",
+      "retrievedAt": "2026-12-02T02:29:37.252Z",
       "points": [
         {
           "date": "2026-10-26",
@@ -779,6 +791,10 @@
         {
           "date": "2026-11-29",
           "price": 74990
+        },
+        {
+          "date": "2026-11-30",
+          "price": 74990
         }
       ]
     },
@@ -794,7 +810,7 @@
       "url": "https://iadaeconomia.net.br/produto/electrolux-air-fryer-forno-5-x-1-12l-1700w-digital-espeto-gi-47549",
       "condition": "Preços publicados para o ASIN B0BYK2VCP7. Frete à parte. Consulte na fonte as condições de cada promoção.",
       "kind": "promotion",
-      "retrievedAt": "2026-12-01T02:03:26.165Z",
+      "retrievedAt": "2026-12-02T02:29:37.382Z",
       "points": [
         {
           "date": "2026-11-07",
@@ -1031,7 +1047,7 @@
       "url": "https://redeachados.com.br/achado/fogao-consul-5-bocas-cor-inox-com-mesa-de-vidro-e-grade-de-ferro-fundido-cfs5var/",
       "condition": "Leituras do anúncio Amazon B07FTNP6GV. A fonte não informa pagamento nem frete.",
       "kind": "tracking",
-      "retrievedAt": "2026-12-01T02:03:25.108Z",
+      "retrievedAt": "2026-12-02T02:29:37.370Z",
       "points": [
         {
           "date": "2026-10-14",
@@ -1075,7 +1091,7 @@
       "url": "https://redeachados.com.br/achado/air-fryer-oven-electrolux-por-rita-lobo-12l-digital-grafite-experience-1700w-eaf/",
       "condition": "Leituras do anúncio na Shopee. A fonte não informa voltagem, pagamento ou frete.",
       "kind": "tracking",
-      "retrievedAt": "2026-12-01T02:03:25.219Z",
+      "retrievedAt": "2026-12-02T02:29:37.388Z",
       "points": [
         {
           "date": "2026-10-31",
@@ -1099,7 +1115,7 @@
       "url": "https://www.shoprime.com.br/produto/maquina-de-lavar-consul-10-kg-dosagem-economica-cwb10bb-branca",
       "condition": "A Shoprime reúne preços de anúncios do modelo. A loja, a voltagem e o pagamento de cada ponto não são identificados.",
       "kind": "tracking",
-      "retrievedAt": "2026-12-01T02:03:25.909Z",
+      "retrievedAt": "2026-12-02T02:29:37.975Z",
       "points": [
         {
           "date": "2026-08-30",
